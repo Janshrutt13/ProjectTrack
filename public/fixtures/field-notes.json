@@ -1,0 +1,2083 @@
+{
+  "schemaVersion": "1.0",
+  "repository": "https://github.com/projecttrack-fixtures/field-notes",
+  "branch": "fixture",
+  "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+  "analyzedAt": "2026-12-05T19:26:14.250753+00:00",
+  "fixture": true,
+  "overview": "field-notes contains 7 JavaScript/TypeScript source files and 10 resolved import relationships. Detected responsibilities: api route, database, frontend, service, utility module, worker. Repository description (author supplied, not independently verified): Source-only note-taking example for UI development and automated tests.",
+  "techStack": [
+    {
+      "name": "react",
+      "category": "Frontend",
+      "description": "A source import was found. Refer to the cited declaration; execution and deployment are not verified.",
+      "usage": "imported",
+      "evidenceIds": [
+        "ev-f36bdf463c1a63"
+      ]
+    },
+    {
+      "name": "express",
+      "category": "Backend",
+      "description": "A source import was found. Refer to the cited declaration; execution and deployment are not verified.",
+      "usage": "imported",
+      "evidenceIds": [
+        "ev-b8665ce3b3155e"
+      ]
+    },
+    {
+      "name": "@prisma/client",
+      "category": "Database",
+      "description": "A source import was found. Refer to the cited declaration; execution and deployment are not verified.",
+      "usage": "imported",
+      "evidenceIds": [
+        "ev-73c088cc6c3e0f"
+      ]
+    },
+    {
+      "name": "bullmq",
+      "category": "Infrastructure",
+      "description": "A source import was found. Refer to the cited declaration; execution and deployment are not verified.",
+      "usage": "imported",
+      "evidenceIds": [
+        "ev-bc7d6364473c91",
+        "ev-91a9e45f53281d"
+      ]
+    },
+    {
+      "name": "typescript",
+      "category": "Infrastructure",
+      "description": "Declared in a dependency manifest; actual runtime usage is not established.",
+      "usage": "installed",
+      "evidenceIds": [
+        "ev-db7bab4c905168"
+      ]
+    }
+  ],
+  "architecture": {
+    "nodes": [
+      {
+        "id": "file-786114c6ebf98e",
+        "label": "index.ts",
+        "type": "api route",
+        "responsibility": "0 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-6f7e018055f07a"
+        ],
+        "fileId": "file-786114c6ebf98e",
+        "group": "server"
+      },
+      {
+        "id": "file-d9ffe682d09ae6",
+        "label": "notes.service.ts",
+        "type": "service",
+        "responsibility": "1 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-531324fb416100"
+        ],
+        "fileId": "file-d9ffe682d09ae6",
+        "group": "server"
+      },
+      {
+        "id": "file-cf23a46cb3cb13",
+        "label": "queue.ts",
+        "type": "utility module",
+        "responsibility": "0 named symbols; 1 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-e474f22d7922a0"
+        ],
+        "fileId": "file-cf23a46cb3cb13",
+        "group": "server"
+      },
+      {
+        "id": "file-6af4f8e3428512",
+        "label": "storage.ts",
+        "type": "database",
+        "responsibility": "0 named symbols; 1 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-397c0e9f7a0192"
+        ],
+        "fileId": "file-6af4f8e3428512",
+        "group": "server"
+      },
+      {
+        "id": "file-fc98b43b65e021",
+        "label": "worker.ts",
+        "type": "worker",
+        "responsibility": "0 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-d09cbca1a75b78"
+        ],
+        "fileId": "file-fc98b43b65e021",
+        "group": "server"
+      },
+      {
+        "id": "file-26ad4b834941d9",
+        "label": "App.tsx",
+        "type": "frontend",
+        "responsibility": "1 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-6936c3406d1dda"
+        ],
+        "fileId": "file-26ad4b834941d9",
+        "group": "src"
+      },
+      {
+        "id": "file-25d66d74617fe2",
+        "label": "client.ts",
+        "type": "utility module",
+        "responsibility": "1 named symbols; 0 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-febecb7380a9e1"
+        ],
+        "fileId": "file-25d66d74617fe2",
+        "group": "src"
+      },
+      {
+        "id": "dep-008231aaf99956",
+        "label": "express",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-b8665ce3b3155e"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      },
+      {
+        "id": "dep-2906c75cf9f3b8",
+        "label": "bullmq",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-bc7d6364473c91",
+          "ev-91a9e45f53281d"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      },
+      {
+        "id": "dep-69cc6282fc21a1",
+        "label": "@prisma/client",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-73c088cc6c3e0f"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      },
+      {
+        "id": "dep-275976081ce1ab",
+        "label": "react",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-f36bdf463c1a63"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-a1d5424265d197",
+        "source": "file-786114c6ebf98e",
+        "target": "dep-008231aaf99956",
+        "type": "IMPORTS",
+        "explanation": "server/index.ts imports express. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-b8665ce3b3155e"
+        ]
+      },
+      {
+        "id": "edge-f6f562b1be661c",
+        "source": "file-786114c6ebf98e",
+        "target": "file-d9ffe682d09ae6",
+        "type": "IMPORTS",
+        "explanation": "server/index.ts imports ./notes.service. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-f0406f72b4e15f"
+        ]
+      },
+      {
+        "id": "edge-188a094bbea00d",
+        "source": "file-d9ffe682d09ae6",
+        "target": "file-6af4f8e3428512",
+        "type": "IMPORTS",
+        "explanation": "server/notes.service.ts imports ./storage. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-8d513bb24127ea"
+        ]
+      },
+      {
+        "id": "edge-ffd5d0af2a1145",
+        "source": "file-d9ffe682d09ae6",
+        "target": "file-cf23a46cb3cb13",
+        "type": "IMPORTS",
+        "explanation": "server/notes.service.ts imports ./queue. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-055b30b97fdb49"
+        ]
+      },
+      {
+        "id": "edge-9ec54ceee772b5",
+        "source": "file-cf23a46cb3cb13",
+        "target": "dep-2906c75cf9f3b8",
+        "type": "IMPORTS",
+        "explanation": "server/queue.ts imports bullmq. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-bc7d6364473c91"
+        ]
+      },
+      {
+        "id": "edge-0a5a365901fabe",
+        "source": "file-6af4f8e3428512",
+        "target": "dep-69cc6282fc21a1",
+        "type": "IMPORTS",
+        "explanation": "server/storage.ts imports @prisma/client. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-73c088cc6c3e0f"
+        ]
+      },
+      {
+        "id": "edge-30b2862d5c9ee8",
+        "source": "file-fc98b43b65e021",
+        "target": "dep-2906c75cf9f3b8",
+        "type": "IMPORTS",
+        "explanation": "server/worker.ts imports bullmq. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-91a9e45f53281d"
+        ]
+      },
+      {
+        "id": "edge-d4fa013ad15047",
+        "source": "file-fc98b43b65e021",
+        "target": "file-6af4f8e3428512",
+        "type": "IMPORTS",
+        "explanation": "server/worker.ts imports ./storage. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-3340940825fb89"
+        ]
+      },
+      {
+        "id": "edge-d54640430b2d5d",
+        "source": "file-26ad4b834941d9",
+        "target": "dep-275976081ce1ab",
+        "type": "IMPORTS",
+        "explanation": "src/App.tsx imports react. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-f36bdf463c1a63"
+        ]
+      },
+      {
+        "id": "edge-9c79b9cace4177",
+        "source": "file-26ad4b834941d9",
+        "target": "file-25d66d74617fe2",
+        "type": "IMPORTS",
+        "explanation": "src/App.tsx imports ./client. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-6c684f1c915414"
+        ]
+      }
+    ],
+    "groups": [
+      "Dependencies",
+      "server",
+      "src"
+    ]
+  },
+  "knowledgeGraph": {
+    "nodes": [
+      {
+        "id": "file-786114c6ebf98e",
+        "label": "index.ts",
+        "type": "api route",
+        "responsibility": "0 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-6f7e018055f07a"
+        ],
+        "fileId": "file-786114c6ebf98e",
+        "group": "server"
+      },
+      {
+        "id": "file-d9ffe682d09ae6",
+        "label": "notes.service.ts",
+        "type": "service",
+        "responsibility": "1 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-531324fb416100"
+        ],
+        "fileId": "file-d9ffe682d09ae6",
+        "group": "server"
+      },
+      {
+        "id": "file-cf23a46cb3cb13",
+        "label": "queue.ts",
+        "type": "utility module",
+        "responsibility": "0 named symbols; 1 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-e474f22d7922a0"
+        ],
+        "fileId": "file-cf23a46cb3cb13",
+        "group": "server"
+      },
+      {
+        "id": "file-6af4f8e3428512",
+        "label": "storage.ts",
+        "type": "database",
+        "responsibility": "0 named symbols; 1 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-397c0e9f7a0192"
+        ],
+        "fileId": "file-6af4f8e3428512",
+        "group": "server"
+      },
+      {
+        "id": "file-fc98b43b65e021",
+        "label": "worker.ts",
+        "type": "worker",
+        "responsibility": "0 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-d09cbca1a75b78"
+        ],
+        "fileId": "file-fc98b43b65e021",
+        "group": "server"
+      },
+      {
+        "id": "file-26ad4b834941d9",
+        "label": "App.tsx",
+        "type": "frontend",
+        "responsibility": "1 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-6936c3406d1dda"
+        ],
+        "fileId": "file-26ad4b834941d9",
+        "group": "src"
+      },
+      {
+        "id": "file-25d66d74617fe2",
+        "label": "client.ts",
+        "type": "utility module",
+        "responsibility": "1 named symbols; 0 imports. Role inferred from syntax and file conventions.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-febecb7380a9e1"
+        ],
+        "fileId": "file-25d66d74617fe2",
+        "group": "src"
+      },
+      {
+        "id": "dep-008231aaf99956",
+        "label": "express",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-b8665ce3b3155e"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      },
+      {
+        "id": "dep-2906c75cf9f3b8",
+        "label": "bullmq",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-bc7d6364473c91",
+          "ev-91a9e45f53281d"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      },
+      {
+        "id": "dep-69cc6282fc21a1",
+        "label": "@prisma/client",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-73c088cc6c3e0f"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      },
+      {
+        "id": "dep-275976081ce1ab",
+        "label": "react",
+        "type": "external dependency",
+        "responsibility": "Imported package or runtime module. Import does not establish remote network communication.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-f36bdf463c1a63"
+        ],
+        "fileId": null,
+        "group": "Dependencies"
+      },
+      {
+        "id": "route-bccb829a0d449c",
+        "label": "app.post: /api/notes",
+        "type": "api route",
+        "responsibility": "HTTP-style route candidate; confirm framework receiver in source.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-e3c2b3a7955520"
+        ],
+        "fileId": "file-786114c6ebf98e",
+        "group": "server/index.ts"
+      },
+      {
+        "id": "symbol-78c6c7cbccd09f",
+        "label": "saveNote",
+        "type": "function_declaration",
+        "responsibility": "Named syntax node extracted by Tree-sitter.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-198ff759800f7f"
+        ],
+        "fileId": "file-d9ffe682d09ae6",
+        "group": "server/notes.service.ts"
+      },
+      {
+        "id": "symbol-26aa405d913591",
+        "label": "App",
+        "type": "function_declaration",
+        "responsibility": "Named syntax node extracted by Tree-sitter.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-5a271f1fadf05b"
+        ],
+        "fileId": "file-26ad4b834941d9",
+        "group": "src/App.tsx"
+      },
+      {
+        "id": "symbol-fa1e1b772bc47b",
+        "label": "createNote",
+        "type": "function_declaration",
+        "responsibility": "Named syntax node extracted by Tree-sitter.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-1f99d2451c0d0c"
+        ],
+        "fileId": "file-25d66d74617fe2",
+        "group": "src/client.ts"
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-a1d5424265d197",
+        "source": "file-786114c6ebf98e",
+        "target": "dep-008231aaf99956",
+        "type": "IMPORTS",
+        "explanation": "server/index.ts imports express. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-b8665ce3b3155e"
+        ]
+      },
+      {
+        "id": "edge-f6f562b1be661c",
+        "source": "file-786114c6ebf98e",
+        "target": "file-d9ffe682d09ae6",
+        "type": "IMPORTS",
+        "explanation": "server/index.ts imports ./notes.service. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-f0406f72b4e15f"
+        ]
+      },
+      {
+        "id": "edge-188a094bbea00d",
+        "source": "file-d9ffe682d09ae6",
+        "target": "file-6af4f8e3428512",
+        "type": "IMPORTS",
+        "explanation": "server/notes.service.ts imports ./storage. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-8d513bb24127ea"
+        ]
+      },
+      {
+        "id": "edge-ffd5d0af2a1145",
+        "source": "file-d9ffe682d09ae6",
+        "target": "file-cf23a46cb3cb13",
+        "type": "IMPORTS",
+        "explanation": "server/notes.service.ts imports ./queue. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-055b30b97fdb49"
+        ]
+      },
+      {
+        "id": "edge-9ec54ceee772b5",
+        "source": "file-cf23a46cb3cb13",
+        "target": "dep-2906c75cf9f3b8",
+        "type": "IMPORTS",
+        "explanation": "server/queue.ts imports bullmq. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-bc7d6364473c91"
+        ]
+      },
+      {
+        "id": "edge-0a5a365901fabe",
+        "source": "file-6af4f8e3428512",
+        "target": "dep-69cc6282fc21a1",
+        "type": "IMPORTS",
+        "explanation": "server/storage.ts imports @prisma/client. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-73c088cc6c3e0f"
+        ]
+      },
+      {
+        "id": "edge-30b2862d5c9ee8",
+        "source": "file-fc98b43b65e021",
+        "target": "dep-2906c75cf9f3b8",
+        "type": "IMPORTS",
+        "explanation": "server/worker.ts imports bullmq. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-91a9e45f53281d"
+        ]
+      },
+      {
+        "id": "edge-d4fa013ad15047",
+        "source": "file-fc98b43b65e021",
+        "target": "file-6af4f8e3428512",
+        "type": "IMPORTS",
+        "explanation": "server/worker.ts imports ./storage. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-3340940825fb89"
+        ]
+      },
+      {
+        "id": "edge-d54640430b2d5d",
+        "source": "file-26ad4b834941d9",
+        "target": "dep-275976081ce1ab",
+        "type": "IMPORTS",
+        "explanation": "src/App.tsx imports react. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-f36bdf463c1a63"
+        ]
+      },
+      {
+        "id": "edge-9c79b9cace4177",
+        "source": "file-26ad4b834941d9",
+        "target": "file-25d66d74617fe2",
+        "type": "IMPORTS",
+        "explanation": "src/App.tsx imports ./client. This establishes a static dependency, not a runtime call.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-6c684f1c915414"
+        ]
+      },
+      {
+        "id": "route-edge-272045205eb29f",
+        "source": "file-786114c6ebf98e",
+        "target": "route-bccb829a0d449c",
+        "type": "CONTAINS",
+        "explanation": "The source contains this route-shaped call.",
+        "classification": "inferred",
+        "evidenceIds": [
+          "ev-e3c2b3a7955520"
+        ]
+      },
+      {
+        "id": "contains-6a943a01e5cd70",
+        "source": "file-d9ffe682d09ae6",
+        "target": "symbol-78c6c7cbccd09f",
+        "type": "CONTAINS",
+        "explanation": "This file declares the named symbol.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-198ff759800f7f"
+        ]
+      },
+      {
+        "id": "contains-d61891c3dad374",
+        "source": "file-26ad4b834941d9",
+        "target": "symbol-26aa405d913591",
+        "type": "CONTAINS",
+        "explanation": "This file declares the named symbol.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-5a271f1fadf05b"
+        ]
+      },
+      {
+        "id": "contains-dc1cbb0ca1f61d",
+        "source": "file-25d66d74617fe2",
+        "target": "symbol-fa1e1b772bc47b",
+        "type": "CONTAINS",
+        "explanation": "This file declares the named symbol.",
+        "classification": "verified",
+        "evidenceIds": [
+          "ev-1f99d2451c0d0c"
+        ]
+      }
+    ],
+    "groups": [
+      "Dependencies",
+      "server",
+      "server/index.ts",
+      "server/notes.service.ts",
+      "src",
+      "src/App.tsx",
+      "src/client.ts"
+    ]
+  },
+  "systemFlows": [
+    {
+      "id": "flow-a9f757e9ede023",
+      "title": "Dependency walkthrough: index.ts",
+      "classification": "inferred",
+      "description": "Statically inferred dependency walkthrough, not a captured request trace. Import order does not imply execution order; arguments, return values and error propagation require source inspection.",
+      "steps": [
+        {
+          "nodeId": "file-786114c6ebf98e",
+          "title": "index.ts",
+          "explanation": "0 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+          "evidenceIds": [
+            "ev-6f7e018055f07a"
+          ]
+        },
+        {
+          "nodeId": "dep-008231aaf99956",
+          "title": "express",
+          "explanation": "Imported package or runtime module. Import does not establish remote network communication.",
+          "evidenceIds": [
+            "ev-b8665ce3b3155e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-3ab93057af6fc4",
+      "title": "Dependency walkthrough: notes.service.ts",
+      "classification": "inferred",
+      "description": "Statically inferred dependency walkthrough, not a captured request trace. Import order does not imply execution order; arguments, return values and error propagation require source inspection.",
+      "steps": [
+        {
+          "nodeId": "file-d9ffe682d09ae6",
+          "title": "notes.service.ts",
+          "explanation": "1 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+          "evidenceIds": [
+            "ev-531324fb416100"
+          ]
+        },
+        {
+          "nodeId": "file-6af4f8e3428512",
+          "title": "storage.ts",
+          "explanation": "0 named symbols; 1 imports. Role inferred from syntax and file conventions.",
+          "evidenceIds": [
+            "ev-397c0e9f7a0192"
+          ]
+        },
+        {
+          "nodeId": "dep-69cc6282fc21a1",
+          "title": "@prisma/client",
+          "explanation": "Imported package or runtime module. Import does not establish remote network communication.",
+          "evidenceIds": [
+            "ev-73c088cc6c3e0f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-366265d1b307cd",
+      "title": "Dependency walkthrough: queue.ts",
+      "classification": "inferred",
+      "description": "Statically inferred dependency walkthrough, not a captured request trace. Import order does not imply execution order; arguments, return values and error propagation require source inspection.",
+      "steps": [
+        {
+          "nodeId": "file-cf23a46cb3cb13",
+          "title": "queue.ts",
+          "explanation": "0 named symbols; 1 imports. Role inferred from syntax and file conventions.",
+          "evidenceIds": [
+            "ev-e474f22d7922a0"
+          ]
+        },
+        {
+          "nodeId": "dep-2906c75cf9f3b8",
+          "title": "bullmq",
+          "explanation": "Imported package or runtime module. Import does not establish remote network communication.",
+          "evidenceIds": [
+            "ev-bc7d6364473c91",
+            "ev-91a9e45f53281d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-54ce83f39bf678",
+      "title": "Dependency walkthrough: storage.ts",
+      "classification": "inferred",
+      "description": "Statically inferred dependency walkthrough, not a captured request trace. Import order does not imply execution order; arguments, return values and error propagation require source inspection.",
+      "steps": [
+        {
+          "nodeId": "file-6af4f8e3428512",
+          "title": "storage.ts",
+          "explanation": "0 named symbols; 1 imports. Role inferred from syntax and file conventions.",
+          "evidenceIds": [
+            "ev-397c0e9f7a0192"
+          ]
+        },
+        {
+          "nodeId": "dep-69cc6282fc21a1",
+          "title": "@prisma/client",
+          "explanation": "Imported package or runtime module. Import does not establish remote network communication.",
+          "evidenceIds": [
+            "ev-73c088cc6c3e0f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-d306625060a098",
+      "title": "Dependency walkthrough: worker.ts",
+      "classification": "inferred",
+      "description": "Statically inferred dependency walkthrough, not a captured request trace. Import order does not imply execution order; arguments, return values and error propagation require source inspection.",
+      "steps": [
+        {
+          "nodeId": "file-fc98b43b65e021",
+          "title": "worker.ts",
+          "explanation": "0 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+          "evidenceIds": [
+            "ev-d09cbca1a75b78"
+          ]
+        },
+        {
+          "nodeId": "dep-2906c75cf9f3b8",
+          "title": "bullmq",
+          "explanation": "Imported package or runtime module. Import does not establish remote network communication.",
+          "evidenceIds": [
+            "ev-bc7d6364473c91",
+            "ev-91a9e45f53281d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-b88e6fdeb51614",
+      "title": "Dependency walkthrough: App.tsx",
+      "classification": "inferred",
+      "description": "Statically inferred dependency walkthrough, not a captured request trace. Import order does not imply execution order; arguments, return values and error propagation require source inspection.",
+      "steps": [
+        {
+          "nodeId": "file-26ad4b834941d9",
+          "title": "App.tsx",
+          "explanation": "1 named symbols; 2 imports. Role inferred from syntax and file conventions.",
+          "evidenceIds": [
+            "ev-6936c3406d1dda"
+          ]
+        },
+        {
+          "nodeId": "dep-275976081ce1ab",
+          "title": "react",
+          "explanation": "Imported package or runtime module. Import does not establish remote network communication.",
+          "evidenceIds": [
+            "ev-f36bdf463c1a63"
+          ]
+        }
+      ]
+    }
+  ],
+  "importantCode": [
+    {
+      "id": "file-6af4f8e3428512",
+      "path": "server/storage.ts",
+      "language": "typescript",
+      "content": "import { PrismaClient } from '@prisma/client';\nexport const prisma = new PrismaClient();\n",
+      "role": "database",
+      "reasons": [
+        "Contains 1 import declarations.",
+        "Imported by 2 other analyzed modules."
+      ],
+      "symbols": [],
+      "evidenceIds": [
+        "ev-397c0e9f7a0192"
+      ]
+    },
+    {
+      "id": "file-d9ffe682d09ae6",
+      "path": "server/notes.service.ts",
+      "language": "typescript",
+      "content": "import { prisma } from './storage';\nimport { indexQueue } from './queue';\nexport async function saveNote(title: string) {\n  const note = await prisma.note.create({ data: { title } });\n  await indexQueue.add('index-note', { noteId: note.id });\n  return note;\n}\n",
+      "role": "service",
+      "reasons": [
+        "Contains 2 import declarations.",
+        "Imported by 1 other analyzed modules."
+      ],
+      "symbols": [
+        {
+          "name": "saveNote",
+          "kind": "function_declaration",
+          "startLine": 3,
+          "endLine": 7
+        }
+      ],
+      "evidenceIds": [
+        "ev-531324fb416100"
+      ]
+    },
+    {
+      "id": "file-cf23a46cb3cb13",
+      "path": "server/queue.ts",
+      "language": "typescript",
+      "content": "import { Queue } from 'bullmq';\nexport const indexQueue = new Queue('notes');\n",
+      "role": "utility module",
+      "reasons": [
+        "Contains 1 import declarations.",
+        "Imported by 1 other analyzed modules."
+      ],
+      "symbols": [],
+      "evidenceIds": [
+        "ev-e474f22d7922a0"
+      ]
+    },
+    {
+      "id": "file-25d66d74617fe2",
+      "path": "src/client.ts",
+      "language": "typescript",
+      "content": "export async function createNote(title: string) {\n  const response = await fetch('/api/notes', {\n    method: 'POST', headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ title }),\n  });\n  if (!response.ok) throw new Error('Unable to save note');\n  return response.json();\n}\n",
+      "role": "utility module",
+      "reasons": [
+        "Provides source or configuration context for the repository.",
+        "Imported by 1 other analyzed modules."
+      ],
+      "symbols": [
+        {
+          "name": "createNote",
+          "kind": "function_declaration",
+          "startLine": 1,
+          "endLine": 8
+        }
+      ],
+      "evidenceIds": [
+        "ev-febecb7380a9e1"
+      ]
+    },
+    {
+      "id": "file-786114c6ebf98e",
+      "path": "server/index.ts",
+      "language": "typescript",
+      "content": "import express from 'express';\nimport { saveNote } from './notes.service';\nconst app = express();\napp.use(express.json());\napp.post('/api/notes', async (request, response, next) => {\n  try {\n    if (typeof request.body.title !== 'string') return response.status(400).json({ error: 'Title required' });\n    const note = await saveNote(request.body.title);\n    response.status(201).json(note);\n  } catch (error) { next(error); }\n});\napp.listen(3000);\n",
+      "role": "api route",
+      "reasons": [
+        "Conventional entry-point filename; verify invocation in configuration.",
+        "Contains statically recognized HTTP route declarations.",
+        "Contains 2 import declarations."
+      ],
+      "symbols": [],
+      "evidenceIds": [
+        "ev-6f7e018055f07a"
+      ]
+    },
+    {
+      "id": "file-fc98b43b65e021",
+      "path": "server/worker.ts",
+      "language": "typescript",
+      "content": "import { Worker } from 'bullmq';\nimport { prisma } from './storage';\nexport const worker = new Worker('notes', async job => {\n  const note = await prisma.note.findUnique({ where: { id: job.data.noteId } });\n  if (!note) throw new Error('Note not found');\n  return { indexedTitle: note.title.toLowerCase() };\n});\n",
+      "role": "worker",
+      "reasons": [
+        "Contains 2 import declarations."
+      ],
+      "symbols": [],
+      "evidenceIds": [
+        "ev-d09cbca1a75b78"
+      ]
+    },
+    {
+      "id": "file-26ad4b834941d9",
+      "path": "src/App.tsx",
+      "language": "tsx",
+      "content": "import { useState } from 'react';\nimport { createNote } from './client';\nexport function App() {\n  const [title, setTitle] = useState('');\n  return <form onSubmit={event => { event.preventDefault(); void createNote(title); }}>\n    <input value={title} onChange={event => setTitle(event.target.value)} />\n    <button>Save note</button>\n  </form>;\n}\n",
+      "role": "frontend",
+      "reasons": [
+        "Contains 2 import declarations."
+      ],
+      "symbols": [
+        {
+          "name": "App",
+          "kind": "function_declaration",
+          "startLine": 3,
+          "endLine": 9
+        }
+      ],
+      "evidenceIds": [
+        "ev-6936c3406d1dda"
+      ]
+    },
+    {
+      "id": "file-b335630551682c",
+      "path": "README.md",
+      "language": "text",
+      "content": "# Field Notes — controlled test fixture\n\nSource-only illustration of a note-taking React UI, Express API, Prisma client and BullMQ worker. These files are never installed or executed by ProjectTrack. The fixture is intentionally incomplete as an application: there is no schema, Redis connection configuration, authentication or deployment. Tests assert only what its source supports.\n",
+      "role": "configuration",
+      "reasons": [
+        "Provides source or configuration context for the repository."
+      ],
+      "symbols": [],
+      "evidenceIds": [
+        "ev-0839852c45e59e"
+      ]
+    },
+    {
+      "id": "file-7ae45ad102eab3",
+      "path": "package.json",
+      "language": "json",
+      "content": "{\"name\":\"field-notes-fixture\",\"private\":true,\"dependencies\":{\"react\":\"19\",\"express\":\"5\",\"@prisma/client\":\"6\",\"bullmq\":\"5\"},\"devDependencies\":{\"typescript\":\"5\"}}\n",
+      "role": "configuration",
+      "reasons": [
+        "Provides source or configuration context for the repository."
+      ],
+      "symbols": [],
+      "evidenceIds": [
+        "ev-a1880de5daa553"
+      ]
+    }
+  ],
+  "learningModules": [
+    {
+      "id": "lesson-file-786114c6ebf98e",
+      "title": "Request boundaries: index.ts",
+      "objective": "Explain the responsibility and dependencies of server/index.ts.",
+      "concept": "Request boundaries",
+      "explanation": "A route connects an HTTP method and URL to a handler. Inspect the handler and middleware to understand validation, authorization and response behavior.",
+      "application": "The parsed source at server/index.ts contains 0 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
+      "tradeoff": "A thin route separates transport details from reusable logic, but too many layers can obscure control flow.",
+      "misconception": "A route declaration alone does not prove authentication or input validation.",
+      "checkpoint": "Which source file supports the component “index.ts”?",
+      "prerequisites": [],
+      "nodeIds": [
+        "file-786114c6ebf98e"
+      ],
+      "evidenceIds": [
+        "ev-6f7e018055f07a"
+      ],
+      "resourceIds": [
+        "resource-modules",
+        "resource-1",
+        "resource-2"
+      ]
+    },
+    {
+      "id": "lesson-file-d9ffe682d09ae6",
+      "title": "Separating responsibilities: notes.service.ts",
+      "objective": "Explain the responsibility and dependencies of server/notes.service.ts.",
+      "concept": "Separating responsibilities",
+      "explanation": "A service module groups application operations behind an interface. Read its callers and effects before deciding whether the boundary is useful.",
+      "application": "The parsed source at server/notes.service.ts contains 1 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
+      "tradeoff": "Separation enables reuse and testing while adding indirection.",
+      "misconception": "A service name does not prove a separately deployed microservice.",
+      "checkpoint": "Which source file supports the component “notes.service.ts”?",
+      "prerequisites": [
+        "lesson-file-786114c6ebf98e"
+      ],
+      "nodeIds": [
+        "file-d9ffe682d09ae6"
+      ],
+      "evidenceIds": [
+        "ev-531324fb416100"
+      ],
+      "resourceIds": [
+        "resource-modules",
+        "resource-1",
+        "resource-2"
+      ]
+    },
+    {
+      "id": "lesson-file-cf23a46cb3cb13",
+      "title": "Module boundaries: queue.ts",
+      "objective": "Explain the responsibility and dependencies of server/queue.ts.",
+      "concept": "Module boundaries",
+      "explanation": "A module exports functionality for other modules to import. An import is a dependency relationship, not proof of a runtime call or its timing.",
+      "application": "The parsed source at server/queue.ts contains 0 named symbols and 1 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
+      "tradeoff": "A narrow public interface reduces coupling; excessive fragmentation adds navigation overhead.",
+      "misconception": "An import graph is not a runtime trace.",
+      "checkpoint": "Which source file supports the component “queue.ts”?",
+      "prerequisites": [
+        "lesson-file-786114c6ebf98e"
+      ],
+      "nodeIds": [
+        "file-cf23a46cb3cb13"
+      ],
+      "evidenceIds": [
+        "ev-e474f22d7922a0"
+      ],
+      "resourceIds": [
+        "resource-modules",
+        "resource-1",
+        "resource-2"
+      ]
+    },
+    {
+      "id": "lesson-file-6af4f8e3428512",
+      "title": "Persistence boundaries: storage.ts",
+      "objective": "Explain the responsibility and dependencies of server/storage.ts.",
+      "concept": "Persistence boundaries",
+      "explanation": "A persistence layer translates application operations into stored state. Query calls identify a data boundary; transaction and isolation guarantees require additional evidence.",
+      "application": "The parsed source at server/storage.ts contains 0 named symbols and 1 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
+      "tradeoff": "Centralized persistence logic simplifies consistency but can create a coupling point.",
+      "misconception": "An installed database client does not prove that every write is transactional.",
+      "checkpoint": "Which source file supports the component “storage.ts”?",
+      "prerequisites": [
+        "lesson-file-786114c6ebf98e"
+      ],
+      "nodeIds": [
+        "file-6af4f8e3428512"
+      ],
+      "evidenceIds": [
+        "ev-397c0e9f7a0192"
+      ],
+      "resourceIds": [
+        "resource-modules",
+        "resource-1",
+        "resource-2"
+      ]
+    },
+    {
+      "id": "lesson-file-fc98b43b65e021",
+      "title": "Asynchronous processing: worker.ts",
+      "objective": "Explain the responsibility and dependencies of server/worker.ts.",
+      "concept": "Asynchronous processing",
+      "explanation": "A worker processes tasks separately from the caller. Inspect the queue API and its consumers to determine acknowledgement and retry behavior.",
+      "application": "The parsed source at server/worker.ts contains 0 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
+      "tradeoff": "Background work improves responsiveness but requires explicit failure and duplicate-processing policies.",
+      "misconception": "Using a queue does not automatically guarantee exactly-once processing.",
+      "checkpoint": "Which source file supports the component “worker.ts”?",
+      "prerequisites": [
+        "lesson-file-786114c6ebf98e"
+      ],
+      "nodeIds": [
+        "file-fc98b43b65e021"
+      ],
+      "evidenceIds": [
+        "ev-d09cbca1a75b78"
+      ],
+      "resourceIds": [
+        "resource-modules",
+        "resource-1",
+        "resource-2"
+      ]
+    },
+    {
+      "id": "lesson-file-26ad4b834941d9",
+      "title": "Component composition: App.tsx",
+      "objective": "Explain the responsibility and dependencies of src/App.tsx.",
+      "concept": "Component composition",
+      "explanation": "A component separates a reusable part of the interface. Imports show which implementations it depends on; they do not prove when a component renders.",
+      "application": "The parsed source at src/App.tsx contains 1 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
+      "tradeoff": "Smaller components improve reuse but add interfaces to maintain.",
+      "misconception": "An imported component is not necessarily rendered on every request.",
+      "checkpoint": "Which source file supports the component “App.tsx”?",
+      "prerequisites": [
+        "lesson-file-786114c6ebf98e"
+      ],
+      "nodeIds": [
+        "file-26ad4b834941d9"
+      ],
+      "evidenceIds": [
+        "ev-6936c3406d1dda"
+      ],
+      "resourceIds": [
+        "resource-modules",
+        "resource-1",
+        "resource-2"
+      ]
+    },
+    {
+      "id": "lesson-file-25d66d74617fe2",
+      "title": "Module boundaries: client.ts",
+      "objective": "Explain the responsibility and dependencies of src/client.ts.",
+      "concept": "Module boundaries",
+      "explanation": "A module exports functionality for other modules to import. An import is a dependency relationship, not proof of a runtime call or its timing.",
+      "application": "The parsed source at src/client.ts contains 1 named symbols and 0 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
+      "tradeoff": "A narrow public interface reduces coupling; excessive fragmentation adds navigation overhead.",
+      "misconception": "An import graph is not a runtime trace.",
+      "checkpoint": "Which source file supports the component “client.ts”?",
+      "prerequisites": [
+        "lesson-file-786114c6ebf98e"
+      ],
+      "nodeIds": [
+        "file-25d66d74617fe2"
+      ],
+      "evidenceIds": [
+        "ev-febecb7380a9e1"
+      ],
+      "resourceIds": [
+        "resource-modules",
+        "resource-1",
+        "resource-2"
+      ]
+    }
+  ],
+  "assessmentQuestions": [
+    {
+      "id": "quiz-file-786114c6ebf98e",
+      "moduleId": "lesson-file-786114c6ebf98e",
+      "kind": "component",
+      "prompt": "Which source file supports the component “index.ts”?",
+      "options": [
+        "server/index.ts",
+        "server/storage.ts",
+        "server/notes.service.ts",
+        "server/queue.ts"
+      ],
+      "correctIndex": 0,
+      "explanation": "index.ts is mapped to server/index.ts. Open the source reference to check its exports and imports.",
+      "rubric": [
+        "Identify the exact implementation file."
+      ],
+      "evidenceIds": [
+        "ev-6f7e018055f07a"
+      ]
+    },
+    {
+      "id": "reason-file-786114c6ebf98e",
+      "moduleId": "lesson-file-786114c6ebf98e",
+      "kind": "reasoning",
+      "prompt": "Explain one dependency or responsibility of server/index.ts. What does the evidence establish, and what remains unknown?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "A route declaration alone does not prove authentication or input validation.",
+      "rubric": [
+        "Cite a concrete symbol or import.",
+        "Separate verified code behavior from inference.",
+        "Describe one trade-off or failure case."
+      ],
+      "evidenceIds": [
+        "ev-6f7e018055f07a"
+      ]
+    },
+    {
+      "id": "scenario-file-786114c6ebf98e",
+      "moduleId": "lesson-file-786114c6ebf98e",
+      "kind": "scenario",
+      "prompt": "Suppose express, imported by server/index.ts, becomes unavailable. Which boundary would you inspect first, and what test would distinguish handled failure from an uncaught failure?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "The import establishes a dependency; inspect actual calls and error handling before asserting a failure outcome.",
+      "rubric": [
+        "Name the cited dependency boundary.",
+        "Identify a source-supported safeguard or explicitly mark it unknown.",
+        "Propose a test with a concrete failure and expected observation."
+      ],
+      "evidenceIds": [
+        "ev-b8665ce3b3155e"
+      ]
+    },
+    {
+      "id": "trace-file-786114c6ebf98e",
+      "moduleId": "lesson-file-786114c6ebf98e",
+      "kind": "trace",
+      "prompt": "Trace the static relationship from server/index.ts to express. What declaration proves it, and why does this relationship not establish execution order?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "server/index.ts imports express. This establishes a static dependency, not a runtime call.",
+      "rubric": [
+        "Identify the exact import declaration.",
+        "Explain the direction of the dependency.",
+        "Avoid claiming an observed runtime trace."
+      ],
+      "evidenceIds": [
+        "ev-b8665ce3b3155e"
+      ]
+    },
+    {
+      "id": "quiz-file-d9ffe682d09ae6",
+      "moduleId": "lesson-file-d9ffe682d09ae6",
+      "kind": "component",
+      "prompt": "Which source file supports the component “notes.service.ts”?",
+      "options": [
+        "server/storage.ts",
+        "server/queue.ts",
+        "src/client.ts",
+        "server/notes.service.ts"
+      ],
+      "correctIndex": 3,
+      "explanation": "notes.service.ts is mapped to server/notes.service.ts. Open the source reference to check its exports and imports.",
+      "rubric": [
+        "Identify the exact implementation file."
+      ],
+      "evidenceIds": [
+        "ev-531324fb416100"
+      ]
+    },
+    {
+      "id": "reason-file-d9ffe682d09ae6",
+      "moduleId": "lesson-file-d9ffe682d09ae6",
+      "kind": "reasoning",
+      "prompt": "Explain one dependency or responsibility of server/notes.service.ts. What does the evidence establish, and what remains unknown?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "A service name does not prove a separately deployed microservice.",
+      "rubric": [
+        "Cite a concrete symbol or import.",
+        "Separate verified code behavior from inference.",
+        "Describe one trade-off or failure case."
+      ],
+      "evidenceIds": [
+        "ev-531324fb416100"
+      ]
+    },
+    {
+      "id": "code-file-d9ffe682d09ae6",
+      "moduleId": "lesson-file-d9ffe682d09ae6",
+      "kind": "code-comprehension",
+      "prompt": "Read saveNote in server/notes.service.ts (lines 3–7). Identify its inputs, observable result and one side effect or explicitly state that none is evident.",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Follow the implementation rather than inferring behavior from the symbol name.",
+      "rubric": [
+        "Identify actual parameters or captured values.",
+        "Trace a return value or observable effect.",
+        "Distinguish evidence from behavior that requires a runtime test."
+      ],
+      "evidenceIds": [
+        "ev-198ff759800f7f"
+      ]
+    },
+    {
+      "id": "scenario-file-d9ffe682d09ae6",
+      "moduleId": "lesson-file-d9ffe682d09ae6",
+      "kind": "scenario",
+      "prompt": "Suppose storage.ts, imported by server/notes.service.ts, becomes unavailable. Which boundary would you inspect first, and what test would distinguish handled failure from an uncaught failure?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "The import establishes a dependency; inspect actual calls and error handling before asserting a failure outcome.",
+      "rubric": [
+        "Name the cited dependency boundary.",
+        "Identify a source-supported safeguard or explicitly mark it unknown.",
+        "Propose a test with a concrete failure and expected observation."
+      ],
+      "evidenceIds": [
+        "ev-8d513bb24127ea"
+      ]
+    },
+    {
+      "id": "trace-file-d9ffe682d09ae6",
+      "moduleId": "lesson-file-d9ffe682d09ae6",
+      "kind": "trace",
+      "prompt": "Trace the static relationship from server/notes.service.ts to storage.ts. What declaration proves it, and why does this relationship not establish execution order?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "server/notes.service.ts imports ./storage. This establishes a static dependency, not a runtime call.",
+      "rubric": [
+        "Identify the exact import declaration.",
+        "Explain the direction of the dependency.",
+        "Avoid claiming an observed runtime trace."
+      ],
+      "evidenceIds": [
+        "ev-8d513bb24127ea"
+      ]
+    },
+    {
+      "id": "quiz-file-cf23a46cb3cb13",
+      "moduleId": "lesson-file-cf23a46cb3cb13",
+      "kind": "component",
+      "prompt": "Which source file supports the component “queue.ts”?",
+      "options": [
+        "server/notes.service.ts",
+        "src/client.ts",
+        "server/queue.ts",
+        "server/storage.ts"
+      ],
+      "correctIndex": 2,
+      "explanation": "queue.ts is mapped to server/queue.ts. Open the source reference to check its exports and imports.",
+      "rubric": [
+        "Identify the exact implementation file."
+      ],
+      "evidenceIds": [
+        "ev-e474f22d7922a0"
+      ]
+    },
+    {
+      "id": "reason-file-cf23a46cb3cb13",
+      "moduleId": "lesson-file-cf23a46cb3cb13",
+      "kind": "reasoning",
+      "prompt": "Explain one dependency or responsibility of server/queue.ts. What does the evidence establish, and what remains unknown?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "An import graph is not a runtime trace.",
+      "rubric": [
+        "Cite a concrete symbol or import.",
+        "Separate verified code behavior from inference.",
+        "Describe one trade-off or failure case."
+      ],
+      "evidenceIds": [
+        "ev-e474f22d7922a0"
+      ]
+    },
+    {
+      "id": "scenario-file-cf23a46cb3cb13",
+      "moduleId": "lesson-file-cf23a46cb3cb13",
+      "kind": "scenario",
+      "prompt": "Suppose bullmq, imported by server/queue.ts, becomes unavailable. Which boundary would you inspect first, and what test would distinguish handled failure from an uncaught failure?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "The import establishes a dependency; inspect actual calls and error handling before asserting a failure outcome.",
+      "rubric": [
+        "Name the cited dependency boundary.",
+        "Identify a source-supported safeguard or explicitly mark it unknown.",
+        "Propose a test with a concrete failure and expected observation."
+      ],
+      "evidenceIds": [
+        "ev-bc7d6364473c91"
+      ]
+    },
+    {
+      "id": "trace-file-cf23a46cb3cb13",
+      "moduleId": "lesson-file-cf23a46cb3cb13",
+      "kind": "trace",
+      "prompt": "Trace the static relationship from server/queue.ts to bullmq. What declaration proves it, and why does this relationship not establish execution order?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "server/queue.ts imports bullmq. This establishes a static dependency, not a runtime call.",
+      "rubric": [
+        "Identify the exact import declaration.",
+        "Explain the direction of the dependency.",
+        "Avoid claiming an observed runtime trace."
+      ],
+      "evidenceIds": [
+        "ev-bc7d6364473c91"
+      ]
+    },
+    {
+      "id": "quiz-file-6af4f8e3428512",
+      "moduleId": "lesson-file-6af4f8e3428512",
+      "kind": "component",
+      "prompt": "Which source file supports the component “storage.ts”?",
+      "options": [
+        "src/client.ts",
+        "server/storage.ts",
+        "server/notes.service.ts",
+        "server/queue.ts"
+      ],
+      "correctIndex": 1,
+      "explanation": "storage.ts is mapped to server/storage.ts. Open the source reference to check its exports and imports.",
+      "rubric": [
+        "Identify the exact implementation file."
+      ],
+      "evidenceIds": [
+        "ev-397c0e9f7a0192"
+      ]
+    },
+    {
+      "id": "reason-file-6af4f8e3428512",
+      "moduleId": "lesson-file-6af4f8e3428512",
+      "kind": "reasoning",
+      "prompt": "Explain one dependency or responsibility of server/storage.ts. What does the evidence establish, and what remains unknown?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "An installed database client does not prove that every write is transactional.",
+      "rubric": [
+        "Cite a concrete symbol or import.",
+        "Separate verified code behavior from inference.",
+        "Describe one trade-off or failure case."
+      ],
+      "evidenceIds": [
+        "ev-397c0e9f7a0192"
+      ]
+    },
+    {
+      "id": "scenario-file-6af4f8e3428512",
+      "moduleId": "lesson-file-6af4f8e3428512",
+      "kind": "scenario",
+      "prompt": "Suppose @prisma/client, imported by server/storage.ts, becomes unavailable. Which boundary would you inspect first, and what test would distinguish handled failure from an uncaught failure?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "The import establishes a dependency; inspect actual calls and error handling before asserting a failure outcome.",
+      "rubric": [
+        "Name the cited dependency boundary.",
+        "Identify a source-supported safeguard or explicitly mark it unknown.",
+        "Propose a test with a concrete failure and expected observation."
+      ],
+      "evidenceIds": [
+        "ev-73c088cc6c3e0f"
+      ]
+    },
+    {
+      "id": "trace-file-6af4f8e3428512",
+      "moduleId": "lesson-file-6af4f8e3428512",
+      "kind": "trace",
+      "prompt": "Trace the static relationship from server/storage.ts to @prisma/client. What declaration proves it, and why does this relationship not establish execution order?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "server/storage.ts imports @prisma/client. This establishes a static dependency, not a runtime call.",
+      "rubric": [
+        "Identify the exact import declaration.",
+        "Explain the direction of the dependency.",
+        "Avoid claiming an observed runtime trace."
+      ],
+      "evidenceIds": [
+        "ev-73c088cc6c3e0f"
+      ]
+    },
+    {
+      "id": "quiz-file-fc98b43b65e021",
+      "moduleId": "lesson-file-fc98b43b65e021",
+      "kind": "component",
+      "prompt": "Which source file supports the component “worker.ts”?",
+      "options": [
+        "server/worker.ts",
+        "server/storage.ts",
+        "server/notes.service.ts",
+        "server/queue.ts"
+      ],
+      "correctIndex": 0,
+      "explanation": "worker.ts is mapped to server/worker.ts. Open the source reference to check its exports and imports.",
+      "rubric": [
+        "Identify the exact implementation file."
+      ],
+      "evidenceIds": [
+        "ev-d09cbca1a75b78"
+      ]
+    },
+    {
+      "id": "reason-file-fc98b43b65e021",
+      "moduleId": "lesson-file-fc98b43b65e021",
+      "kind": "reasoning",
+      "prompt": "Explain one dependency or responsibility of server/worker.ts. What does the evidence establish, and what remains unknown?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Using a queue does not automatically guarantee exactly-once processing.",
+      "rubric": [
+        "Cite a concrete symbol or import.",
+        "Separate verified code behavior from inference.",
+        "Describe one trade-off or failure case."
+      ],
+      "evidenceIds": [
+        "ev-d09cbca1a75b78"
+      ]
+    },
+    {
+      "id": "scenario-file-fc98b43b65e021",
+      "moduleId": "lesson-file-fc98b43b65e021",
+      "kind": "scenario",
+      "prompt": "Suppose bullmq, imported by server/worker.ts, becomes unavailable. Which boundary would you inspect first, and what test would distinguish handled failure from an uncaught failure?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "The import establishes a dependency; inspect actual calls and error handling before asserting a failure outcome.",
+      "rubric": [
+        "Name the cited dependency boundary.",
+        "Identify a source-supported safeguard or explicitly mark it unknown.",
+        "Propose a test with a concrete failure and expected observation."
+      ],
+      "evidenceIds": [
+        "ev-91a9e45f53281d"
+      ]
+    },
+    {
+      "id": "trace-file-fc98b43b65e021",
+      "moduleId": "lesson-file-fc98b43b65e021",
+      "kind": "trace",
+      "prompt": "Trace the static relationship from server/worker.ts to bullmq. What declaration proves it, and why does this relationship not establish execution order?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "server/worker.ts imports bullmq. This establishes a static dependency, not a runtime call.",
+      "rubric": [
+        "Identify the exact import declaration.",
+        "Explain the direction of the dependency.",
+        "Avoid claiming an observed runtime trace."
+      ],
+      "evidenceIds": [
+        "ev-91a9e45f53281d"
+      ]
+    },
+    {
+      "id": "quiz-file-26ad4b834941d9",
+      "moduleId": "lesson-file-26ad4b834941d9",
+      "kind": "component",
+      "prompt": "Which source file supports the component “App.tsx”?",
+      "options": [
+        "server/storage.ts",
+        "server/notes.service.ts",
+        "server/queue.ts",
+        "src/App.tsx"
+      ],
+      "correctIndex": 3,
+      "explanation": "App.tsx is mapped to src/App.tsx. Open the source reference to check its exports and imports.",
+      "rubric": [
+        "Identify the exact implementation file."
+      ],
+      "evidenceIds": [
+        "ev-6936c3406d1dda"
+      ]
+    },
+    {
+      "id": "reason-file-26ad4b834941d9",
+      "moduleId": "lesson-file-26ad4b834941d9",
+      "kind": "reasoning",
+      "prompt": "Explain one dependency or responsibility of src/App.tsx. What does the evidence establish, and what remains unknown?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "An imported component is not necessarily rendered on every request.",
+      "rubric": [
+        "Cite a concrete symbol or import.",
+        "Separate verified code behavior from inference.",
+        "Describe one trade-off or failure case."
+      ],
+      "evidenceIds": [
+        "ev-6936c3406d1dda"
+      ]
+    },
+    {
+      "id": "code-file-26ad4b834941d9",
+      "moduleId": "lesson-file-26ad4b834941d9",
+      "kind": "code-comprehension",
+      "prompt": "Read App in src/App.tsx (lines 3–9). Identify its inputs, observable result and one side effect or explicitly state that none is evident.",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Follow the implementation rather than inferring behavior from the symbol name.",
+      "rubric": [
+        "Identify actual parameters or captured values.",
+        "Trace a return value or observable effect.",
+        "Distinguish evidence from behavior that requires a runtime test."
+      ],
+      "evidenceIds": [
+        "ev-5a271f1fadf05b"
+      ]
+    },
+    {
+      "id": "scenario-file-26ad4b834941d9",
+      "moduleId": "lesson-file-26ad4b834941d9",
+      "kind": "scenario",
+      "prompt": "Suppose react, imported by src/App.tsx, becomes unavailable. Which boundary would you inspect first, and what test would distinguish handled failure from an uncaught failure?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "The import establishes a dependency; inspect actual calls and error handling before asserting a failure outcome.",
+      "rubric": [
+        "Name the cited dependency boundary.",
+        "Identify a source-supported safeguard or explicitly mark it unknown.",
+        "Propose a test with a concrete failure and expected observation."
+      ],
+      "evidenceIds": [
+        "ev-f36bdf463c1a63"
+      ]
+    },
+    {
+      "id": "trace-file-26ad4b834941d9",
+      "moduleId": "lesson-file-26ad4b834941d9",
+      "kind": "trace",
+      "prompt": "Trace the static relationship from src/App.tsx to react. What declaration proves it, and why does this relationship not establish execution order?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "src/App.tsx imports react. This establishes a static dependency, not a runtime call.",
+      "rubric": [
+        "Identify the exact import declaration.",
+        "Explain the direction of the dependency.",
+        "Avoid claiming an observed runtime trace."
+      ],
+      "evidenceIds": [
+        "ev-f36bdf463c1a63"
+      ]
+    },
+    {
+      "id": "quiz-file-25d66d74617fe2",
+      "moduleId": "lesson-file-25d66d74617fe2",
+      "kind": "component",
+      "prompt": "Which source file supports the component “client.ts”?",
+      "options": [
+        "server/notes.service.ts",
+        "server/queue.ts",
+        "src/client.ts",
+        "server/storage.ts"
+      ],
+      "correctIndex": 2,
+      "explanation": "client.ts is mapped to src/client.ts. Open the source reference to check its exports and imports.",
+      "rubric": [
+        "Identify the exact implementation file."
+      ],
+      "evidenceIds": [
+        "ev-febecb7380a9e1"
+      ]
+    },
+    {
+      "id": "reason-file-25d66d74617fe2",
+      "moduleId": "lesson-file-25d66d74617fe2",
+      "kind": "reasoning",
+      "prompt": "Explain one dependency or responsibility of src/client.ts. What does the evidence establish, and what remains unknown?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "An import graph is not a runtime trace.",
+      "rubric": [
+        "Cite a concrete symbol or import.",
+        "Separate verified code behavior from inference.",
+        "Describe one trade-off or failure case."
+      ],
+      "evidenceIds": [
+        "ev-febecb7380a9e1"
+      ]
+    },
+    {
+      "id": "code-file-25d66d74617fe2",
+      "moduleId": "lesson-file-25d66d74617fe2",
+      "kind": "code-comprehension",
+      "prompt": "Read createNote in src/client.ts (lines 1–8). Identify its inputs, observable result and one side effect or explicitly state that none is evident.",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Follow the implementation rather than inferring behavior from the symbol name.",
+      "rubric": [
+        "Identify actual parameters or captured values.",
+        "Trace a return value or observable effect.",
+        "Distinguish evidence from behavior that requires a runtime test."
+      ],
+      "evidenceIds": [
+        "ev-1f99d2451c0d0c"
+      ]
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "id": "interview-file-786114c6ebf98e",
+      "moduleId": "lesson-file-786114c6ebf98e",
+      "kind": "written",
+      "prompt": "Walk me through server/index.ts. What responsibility does it own, which dependencies does it rely on, and how would you test that boundary?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Start with the actual imports and named symbols in server/index.ts. Explain observable behavior before proposing alternatives.",
+      "rubric": [
+        "Technical correctness",
+        "Repository-specific evidence",
+        "Architectural reasoning",
+        "Communication clarity"
+      ],
+      "evidenceIds": [
+        "ev-6f7e018055f07a"
+      ]
+    },
+    {
+      "id": "interview-file-d9ffe682d09ae6",
+      "moduleId": "lesson-file-d9ffe682d09ae6",
+      "kind": "written",
+      "prompt": "Walk me through server/notes.service.ts. What responsibility does it own, which dependencies does it rely on, and how would you test that boundary?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Start with the actual imports and named symbols in server/notes.service.ts. Explain observable behavior before proposing alternatives.",
+      "rubric": [
+        "Technical correctness",
+        "Repository-specific evidence",
+        "Architectural reasoning",
+        "Communication clarity"
+      ],
+      "evidenceIds": [
+        "ev-531324fb416100"
+      ]
+    },
+    {
+      "id": "interview-file-cf23a46cb3cb13",
+      "moduleId": "lesson-file-cf23a46cb3cb13",
+      "kind": "written",
+      "prompt": "Walk me through server/queue.ts. What responsibility does it own, which dependencies does it rely on, and how would you test that boundary?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Start with the actual imports and named symbols in server/queue.ts. Explain observable behavior before proposing alternatives.",
+      "rubric": [
+        "Technical correctness",
+        "Repository-specific evidence",
+        "Architectural reasoning",
+        "Communication clarity"
+      ],
+      "evidenceIds": [
+        "ev-e474f22d7922a0"
+      ]
+    },
+    {
+      "id": "interview-file-6af4f8e3428512",
+      "moduleId": "lesson-file-6af4f8e3428512",
+      "kind": "written",
+      "prompt": "Walk me through server/storage.ts. What responsibility does it own, which dependencies does it rely on, and how would you test that boundary?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Start with the actual imports and named symbols in server/storage.ts. Explain observable behavior before proposing alternatives.",
+      "rubric": [
+        "Technical correctness",
+        "Repository-specific evidence",
+        "Architectural reasoning",
+        "Communication clarity"
+      ],
+      "evidenceIds": [
+        "ev-397c0e9f7a0192"
+      ]
+    },
+    {
+      "id": "interview-file-fc98b43b65e021",
+      "moduleId": "lesson-file-fc98b43b65e021",
+      "kind": "written",
+      "prompt": "Walk me through server/worker.ts. What responsibility does it own, which dependencies does it rely on, and how would you test that boundary?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Start with the actual imports and named symbols in server/worker.ts. Explain observable behavior before proposing alternatives.",
+      "rubric": [
+        "Technical correctness",
+        "Repository-specific evidence",
+        "Architectural reasoning",
+        "Communication clarity"
+      ],
+      "evidenceIds": [
+        "ev-d09cbca1a75b78"
+      ]
+    },
+    {
+      "id": "interview-file-26ad4b834941d9",
+      "moduleId": "lesson-file-26ad4b834941d9",
+      "kind": "written",
+      "prompt": "Walk me through src/App.tsx. What responsibility does it own, which dependencies does it rely on, and how would you test that boundary?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Start with the actual imports and named symbols in src/App.tsx. Explain observable behavior before proposing alternatives.",
+      "rubric": [
+        "Technical correctness",
+        "Repository-specific evidence",
+        "Architectural reasoning",
+        "Communication clarity"
+      ],
+      "evidenceIds": [
+        "ev-6936c3406d1dda"
+      ]
+    },
+    {
+      "id": "interview-file-25d66d74617fe2",
+      "moduleId": "lesson-file-25d66d74617fe2",
+      "kind": "written",
+      "prompt": "Walk me through src/client.ts. What responsibility does it own, which dependencies does it rely on, and how would you test that boundary?",
+      "options": [],
+      "correctIndex": null,
+      "explanation": "Start with the actual imports and named symbols in src/client.ts. Explain observable behavior before proposing alternatives.",
+      "rubric": [
+        "Technical correctness",
+        "Repository-specific evidence",
+        "Architectural reasoning",
+        "Communication clarity"
+      ],
+      "evidenceIds": [
+        "ev-febecb7380a9e1"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "resource-modules",
+      "title": "JavaScript modules — MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "relevance": "Understand the import relationships extracted from this repository.",
+      "technology": "JavaScript",
+      "difficulty": "All levels"
+    },
+    {
+      "id": "resource-1",
+      "title": "React documentation",
+      "url": "https://react.dev/learn",
+      "relevance": "Rendering and component composition",
+      "technology": "react",
+      "difficulty": "All levels"
+    },
+    {
+      "id": "resource-2",
+      "title": "Express documentation",
+      "url": "https://expressjs.com/",
+      "relevance": "HTTP routing and middleware",
+      "technology": "express",
+      "difficulty": "All levels"
+    },
+    {
+      "id": "resource-3",
+      "title": "Prisma documentation",
+      "url": "https://www.prisma.io/docs",
+      "relevance": "Queries, schemas and data modeling",
+      "technology": "@prisma/client",
+      "difficulty": "All levels"
+    },
+    {
+      "id": "resource-4",
+      "title": "BullMQ documentation",
+      "url": "https://docs.bullmq.io/",
+      "relevance": "Jobs, workers and retry behavior",
+      "technology": "bullmq",
+      "difficulty": "All levels"
+    },
+    {
+      "id": "resource-5",
+      "title": "TypeScript handbook",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "relevance": "Types and module boundaries",
+      "technology": "typescript",
+      "difficulty": "All levels"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-a1880de5daa553",
+      "path": "package.json",
+      "startLine": 1,
+      "endLine": 2,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-0839852c45e59e",
+      "path": "README.md",
+      "startLine": 1,
+      "endLine": 4,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-6f7e018055f07a",
+      "path": "server/index.ts",
+      "startLine": 1,
+      "endLine": 13,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-531324fb416100",
+      "path": "server/notes.service.ts",
+      "startLine": 1,
+      "endLine": 8,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-e474f22d7922a0",
+      "path": "server/queue.ts",
+      "startLine": 1,
+      "endLine": 3,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-397c0e9f7a0192",
+      "path": "server/storage.ts",
+      "startLine": 1,
+      "endLine": 3,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-d09cbca1a75b78",
+      "path": "server/worker.ts",
+      "startLine": 1,
+      "endLine": 8,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-6936c3406d1dda",
+      "path": "src/App.tsx",
+      "startLine": 1,
+      "endLine": 10,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-febecb7380a9e1",
+      "path": "src/client.ts",
+      "startLine": 1,
+      "endLine": 9,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Source implementation"
+    },
+    {
+      "id": "ev-b8665ce3b3155e",
+      "path": "server/index.ts",
+      "startLine": 1,
+      "endLine": 1,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of express"
+    },
+    {
+      "id": "ev-f0406f72b4e15f",
+      "path": "server/index.ts",
+      "startLine": 2,
+      "endLine": 2,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of ./notes.service"
+    },
+    {
+      "id": "ev-8d513bb24127ea",
+      "path": "server/notes.service.ts",
+      "startLine": 1,
+      "endLine": 1,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of ./storage"
+    },
+    {
+      "id": "ev-055b30b97fdb49",
+      "path": "server/notes.service.ts",
+      "startLine": 2,
+      "endLine": 2,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of ./queue"
+    },
+    {
+      "id": "ev-bc7d6364473c91",
+      "path": "server/queue.ts",
+      "startLine": 1,
+      "endLine": 1,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of bullmq"
+    },
+    {
+      "id": "ev-73c088cc6c3e0f",
+      "path": "server/storage.ts",
+      "startLine": 1,
+      "endLine": 1,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of @prisma/client"
+    },
+    {
+      "id": "ev-91a9e45f53281d",
+      "path": "server/worker.ts",
+      "startLine": 1,
+      "endLine": 1,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of bullmq"
+    },
+    {
+      "id": "ev-3340940825fb89",
+      "path": "server/worker.ts",
+      "startLine": 2,
+      "endLine": 2,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of ./storage"
+    },
+    {
+      "id": "ev-f36bdf463c1a63",
+      "path": "src/App.tsx",
+      "startLine": 1,
+      "endLine": 1,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of react"
+    },
+    {
+      "id": "ev-6c684f1c915414",
+      "path": "src/App.tsx",
+      "startLine": 2,
+      "endLine": 2,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Static import of ./client"
+    },
+    {
+      "id": "ev-db7bab4c905168",
+      "path": "package.json",
+      "startLine": 1,
+      "endLine": 1,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "Dependency manifest declaration of react"
+    },
+    {
+      "id": "ev-e3c2b3a7955520",
+      "path": "server/index.ts",
+      "startLine": 5,
+      "endLine": 5,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "HTTP-style method call with a literal path; receiver identity is not type-checked."
+    },
+    {
+      "id": "ev-198ff759800f7f",
+      "path": "server/notes.service.ts",
+      "startLine": 3,
+      "endLine": 7,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "function_declaration saveNote"
+    },
+    {
+      "id": "ev-5a271f1fadf05b",
+      "path": "src/App.tsx",
+      "startLine": 3,
+      "endLine": 9,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "function_declaration App"
+    },
+    {
+      "id": "ev-1f99d2451c0d0c",
+      "path": "src/client.ts",
+      "startLine": 1,
+      "endLine": 8,
+      "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
+      "classification": "verified",
+      "explanation": "function_declaration createNote"
+    }
+  ],
+  "analysisWarnings": [],
+  "coverageMetadata": {
+    "analyzedFiles": 7,
+    "skippedFiles": 0,
+    "languages": [
+      "TypeScript"
+    ],
+    "unresolvedDependencies": [],
+    "limitations": [
+      "JavaScript / TypeScript syntax analysis only. Dynamic imports, aliases, reflection, runtime dispatch and cross-file call resolution may remain unresolved.",
+      "File roles and dependency walkthroughs are inferred. No repository code was executed.",
+      "Secret redaction is heuristic; inspect downloaded bundles before sharing them."
+    ],
+    "partial": false
+  },
+  "learningProgress": {
+    "studied": [],
+    "mastered": [],
+    "difficulty": "Beginner",
+    "objective": "Understand my project"
+  },
+  "assessmentHistory": [],
+  "interviewHistory": [],
+  "generatedExplanations": {}
+}

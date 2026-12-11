@@ -1,0 +1,1 @@
+{"name":"field-notes-fixture","private":true,"dependencies":{"react":"19","express":"5","@prisma/client":"6","bullmq":"5"},"devDependencies":{"typescript":"5"}}

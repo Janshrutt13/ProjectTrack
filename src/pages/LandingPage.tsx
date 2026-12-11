@@ -1,0 +1,29 @@
+import { Navbar } from "../components/layout/Navbar";
+import { Footer } from "../components/layout/Footer";
+import { Hero } from "../features/landing/Hero";
+import { ProblemStatement } from "../features/landing/ProblemStatement";
+import { HowItWorks } from "../features/landing/HowItWorks";
+import { FeaturesBento } from "../features/landing/FeaturesBento";
+import { Audience } from "../features/landing/Audience";
+import { FAQ } from "../features/landing/FAQ";
+import { FinalCTA } from "../features/landing/FinalCTA";
+export function LandingPage() {
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <ProblemStatement />
+        <HowItWorks />
+        <FeaturesBento />
+        <Audience />
+        <FAQ />
+        <FinalCTA />
+      </main>
+      <Footer />
+    </>
+  );
+}
