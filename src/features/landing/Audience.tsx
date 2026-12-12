@@ -1,51 +1,37 @@
-import { Code2, GraduationCap, MessagesSquare } from "lucide-react";
-import { ScrollReveal } from "../../components/motion/Motion";
-const audiences = [
-  {
-    icon: Code2,
-    title: "The AI-assisted builder",
-    subtitle: "You ship fast. Go deeper.",
-    text: "Understand the code your AI tools generate and make informed engineering decisions.",
-  },
-  {
-    icon: GraduationCap,
-    title: "The curious student",
-    subtitle: "Move from theory to practice.",
-    text: "Connect the concepts you learn with real implementations in your own projects.",
-  },
-  {
-    icon: MessagesSquare,
-    title: "The next great hire",
-    subtitle: "Explain the why with confidence.",
-    text: "Prepare to discuss your architecture, technology choices and implementation trade-offs.",
-  },
+﻿const readers = [
+  [
+    "AI-assisted developers",
+    "Review generated code and trace what happens after a function returns.",
+  ],
+  [
+    "Engineering students",
+    "Connect a concept from class to an implementation in your project.",
+  ],
+  [
+    "Interview candidates",
+    "Rehearse the trade-offs behind a design you can show in source.",
+  ],
+  [
+    "Developers joining a project",
+    "Find the entry points and follow dependencies through an unfamiliar codebase.",
+  ],
 ];
 export function Audience() {
   return (
     <section className="section container audience">
-      <ScrollReveal>
-        <span className="section-label">04 / BUILT FOR YOU</span>
-        <h2>
-          For people who
-          <br />
-          want to know <em>why.</em>
-        </h2>
-      </ScrollReveal>
-      <div className="audience-list">
-        {audiences.map((item, i) => (
-          <ScrollReveal
-            className="audience-item"
-            key={item.title}
-            delay={i * 0.08}
-          >
-            <item.icon size={27} strokeWidth={1.3} />
+      <h2>
+        Who’s reading
+        <br />
+        the code?
+      </h2>
+      <div>
+        {readers.map(([title, body]) => (
+          <article className="audience-item" key={title}>
             <div>
-              <span className="mono">{item.subtitle}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              <h3>{title}</h3>
+              <p>{body}</p>
             </div>
-            <span className="audience-index mono">0{i + 1}</span>
-          </ScrollReveal>
+          </article>
         ))}
       </div>
     </section>

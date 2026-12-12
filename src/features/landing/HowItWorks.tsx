@@ -1,15 +1,17 @@
 import { useRef, useState } from "react";
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
   useSpring,
-  useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { Github, BookOpen, Network } from "lucide-react";
-import { ArchitectureIllustration } from "../../components/illustrations/ArchitectureIllustration";
+
+import {
+  RepositoryFileStack,
+  ArchitectureConnectionDiagram,
+  LearningConceptIllustration,
+} from "../../components/illustrations/SystemPlates";
 import { ScrollReveal } from "../../components/motion/Motion";
 import { useSmoothScroll } from "../../hooks/useSmoothScroll";
 import { BranchedMenu } from "../../components/ui/BranchedMenu";
@@ -34,24 +36,24 @@ const shortcuts = [
 ];
 const steps = [
   {
-    title: "Enter your repository.",
+    title: "Submit",
     description:
       "Start with something you built. Paste a public GitHub repository URL — no account, no setup, just your code.",
-    icon: Github,
+    Art: RepositoryFileStack,
     label: "YOUR STARTING POINT",
   },
   {
-    title: "Discover the architecture.",
+    title: "Discover",
     description:
-      "The planned analysis will connect your technologies, key components and their relationships into a clearer picture.",
-    icon: Network,
+      "Inspect the imports between components, then open the source lines behind each connection.",
+    Art: ArchitectureConnectionDiagram,
     label: "SEE THE CONNECTIONS",
   },
   {
-    title: "Learn. Connect. Master.",
+    title: "Understand",
     description:
       "Explore the concepts behind your implementation and prepare to explain the decisions that make it work.",
-    icon: BookOpen,
+    Art: LearningConceptIllustration,
     label: "MAKE IT YOUR KNOWLEDGE",
   },
 ];
@@ -64,9 +66,9 @@ export function HowItWorks() {
     offset: ["start center", "end center"],
   });
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
-  const y = useTransform(progress, [0, 1], [8, -8]);
+
   useMotionValueEvent(scrollY, "change", () => {
-    const sections = ref.current?.children;
+    const sections = ref.current?.querySelectorAll("article");
     if (!sections) return;
     let current = 0;
     Array.from(sections).forEach((section, index) => {
@@ -79,13 +81,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="section process-section">
       <div className="container">
         <ScrollReveal className="section-heading">
-          <span className="section-label">02 / THE PROCESS</span>
-          <h2>
-            From repository
-            <br />
-            to <em>understanding.</em>
-          </h2>
-          <p>One starting point. A whole new way to see your project.</p>
+          <h2>From code to clarity.</h2>
         </ScrollReveal>
         <div className="process-layout">
           <div className="process-sticky">
@@ -96,60 +92,33 @@ export function HowItWorks() {
                 onSelect={(value) => scroll(`#${value}`)}
               />
             </div>
-            <motion.div
-              className="process-diagram"
-              style={{ y: reduce ? 0 : y }}
-            >
-              <ArchitectureIllustration compact stage={active} />
-            </motion.div>
-            <div className="process-caption mono">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={active}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18 }}
-                >
-                  {steps[active].label}
-                </motion.span>
-              </AnimatePresence>
-              <span>0{active + 1} / 03</span>
-            </div>
-            <motion.div
-              className="process-progress"
-              style={{ scaleX: progress }}
-            />
           </div>
           <section
             ref={ref}
             className="process-steps"
-            aria-label="How ProjectTrack will work"
+            aria-label="How ProjectTrack works"
           >
+            <motion.div
+              aria-hidden="true"
+              className="stage-line"
+              style={{ scaleY: reduce ? 1 : progress }}
+            />
             {steps.map((step, i) => (
               <article
                 id={`step-${i}`}
                 key={step.title}
                 className={`process-step ${active === i ? "active" : ""}`}
               >
-                <div className="step-number mono">
-                  0{i + 1}
-                  <step.icon size={20} />
-                </div>
+                <span className="stage-index">0{i + 1}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
-                <div className="mobile-step-art">
-                  <step.icon size={44} strokeWidth={1} />
-                  <span className="mono">{step.label}</span>
+                <div className="stage-art">
+                  <step.Art />
                 </div>
               </article>
             ))}
           </section>
         </div>
-        <p className="phase-disclosure">
-          A look at the planned experience. Repository analysis and learning
-          tools are in development.
-        </p>
       </div>
     </section>
   );

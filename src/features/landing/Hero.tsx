@@ -1,69 +1,58 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { useState } from "react";
 import { RepositoryInput } from "../repository/RepositoryInput";
-import { ArchitectureIllustration } from "../../components/illustrations/ArchitectureIllustration";
+import { ExplodedSystemIllustration } from "../../components/illustrations/SystemPlates";
+const layers = ["Interface", "Logic", "Services", "Storage"];
+const notes = [
+  "Collects input and displays the result.",
+  "Checks the request and applies application rules.",
+  "Coordinates writes and background jobs.",
+  "Keeps the records that other layers read.",
+];
 export function Hero() {
-  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
   return (
-    <section id="top" className="hero container">
-      <motion.div
-        className="hero-copy"
-        initial={reduce ? false : { opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-      >
-        <div className="eyebrow">
-          <span className="eyebrow-line" /> UNDERSTAND THE ENGINEERING BEHIND
-          YOUR CODE
-        </div>
-        <h1>
-          {["You built it.", "Now understand it."].map((line, i) => (
-            <motion.span
-              key={line}
-              initial={
-                reduce ? false : { opacity: 0, y: 20, filter: "blur(5px)" }
-              }
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.7, delay: 0.12 + i * 0.15 }}
-            >
-              {line}
-            </motion.span>
-          ))}
-        </h1>
-        <p className="hero-description">
-          Turn your GitHub repository into a personalized journey through
-          software architecture, engineering fundamentals and technical
-          interviews.
-        </p>
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.45 }}
-        >
+    <section id="top" className="cover">
+      <div className="container cover-grid">
+        <div className="cover-copy">
+          <h1>
+            <span>
+              <b>You built it.</b>
+            </span>
+            <span>
+              <b>Now</b>
+            </span>
+            <span>
+              <b>understand it.</b>
+            </span>
+          </h1>
+          <p>
+            Discover the architecture, decisions and engineering principles
+            behind your code. Turn your GitHub repository into an interactive
+            learning experience.
+          </p>
           <RepositoryInput />
-        </motion.div>
-      </motion.div>
-      <motion.div
-        className="hero-art"
-        initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 0.25 }}
-      >
-        <div className="art-heading mono">
-          <span>FROM SOURCE TO SENSE</span>
-          <span>↗</span>
         </div>
-        <ArchitectureIllustration />
-        <div className="art-bottom mono">
-          <span>CODE IS ONLY THE BEGINNING.</span>
-          <span>01 — 03</span>
-        </div>
-      </motion.div>
-      <div className="hero-foot">
-        <a href="#problem">
-          <ArrowDown size={14} /> A little context goes a long way
-        </a>
-        <span className="mono">BUILT WITH CURIOSITY. FOR YOURS.</span>
+        <figure className="cutaway">
+          <span className="outline-fig" aria-hidden="true">
+            01
+          </span>
+          <ExplodedSystemIllustration layers={layers} active={active} />
+          <figcaption>
+            <span>Fig. 01 / Software layers</span>
+            <div>
+              {layers.map((name, i) => (
+                <button
+                  key={name}
+                  aria-pressed={active === i}
+                  onClick={() => setActive(i)}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <p aria-live="polite">{notes[active]}</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

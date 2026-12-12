@@ -7,23 +7,18 @@ export function FinalCTA() {
   return (
     <section className="final-cta">
       <ScrollReveal className="container">
-        <span className="section-label">THERE'S MORE TO YOUR REPOSITORY.</span>
         <h2>
           Your code.
           <br />
           <em>Your next lesson.</em>
         </h2>
         <p>
-          Stop guessing how your project works.
-          <br />
-          Start understanding the engineering behind it.
+          Explore the architecture and engineering decisions in your GitHub
+          project.
         </p>
         <Button onClick={() => scroll("#repository", true)}>
           Analyze your repository <ArrowUpRight size={18} />
         </Button>
-        <span className="cta-coordinate mono">
-          MORE THAN CODE. UNDERSTANDING.
-        </span>
       </ScrollReveal>
     </section>
   );

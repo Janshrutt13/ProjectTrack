@@ -1,3 +1,4 @@
+import "../styles/campaign.css";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Navbar } from "../components/layout/Navbar";
@@ -17,7 +18,7 @@ export function LandingPage() {
     }
   }, [search]);
   return (
-    <>
+    <div className="landing">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -32,6 +33,6 @@ export function LandingPage() {
         <FinalCTA />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -1,94 +1,70 @@
-import { ArrowUpRight } from "lucide-react";
-import { ArchitectureIllustration } from "../../components/illustrations/ArchitectureIllustration";
-import { FeatureVisual } from "../../components/illustrations/FeatureVisual";
-import { ScrollReveal } from "../../components/motion/Motion";
-const features = [
-  {
-    title: "Understand the important code.",
-    text: "Find the implementations that matter, with context for what they do and why.",
-    type: "code",
-  },
-  {
-    title: "Follow the system flow.",
-    text: "Trace how a request moves through the layers of your application.",
-    type: "flow",
-  },
-  {
-    title: "Learn the fundamentals.",
-    text: "Connect engineering concepts to the code you actually wrote.",
-    type: "learn",
-  },
-  {
-    title: "Own your next interview.",
-    text: "Practice explaining your architecture, decisions and trade-offs.",
-    type: "interview",
-  },
-  {
-    title: "Your learning. Your pace.",
-    text: "Planned downloadable field notes to revisit whenever curiosity strikes.",
-    type: "download",
-  },
-] as const;
+﻿import {
+  ArchitectureConnectionDiagram,
+  SourceCodeAnnotation,
+  RequestLifecycleIllustration,
+  LearningConceptIllustration,
+} from "../../components/illustrations/SystemPlates";
 export function FeaturesBento() {
   return (
-    <section id="features" className="features-section">
+    <section id="features" className="reading-room">
       <div className="container">
-        <ScrollReveal className="features-heading">
+        <h2>Look beneath the surface.</h2>
+        <article className="spread">
+          <ArchitectureConnectionDiagram />
           <div>
-            <span className="section-label">03 / CAPABILITIES</span>
-            <h2>
-              Go beyond <em>the code.</em>
-            </h2>
+            <h3>Read the architecture.</h3>
+            <p>
+              Explore the relationships between files. In Field Notes, one
+              service calls both a database client and a job queue. Select a
+              connection in the workspace to inspect its source.
+            </p>
           </div>
+        </article>
+        <article className="spread">
+          <div>
+            <h3>Find the lines that matter.</h3>
+            <p>
+              Look at the order of these operations. The note already exists by
+              the time the service asks BullMQ to queue a job.
+            </p>
+          </div>
+          <SourceCodeAnnotation />
+        </article>
+        <article className="spread full">
+          <h3>Follow a request.</h3>
           <p>
-            Understand the systems, decisions and engineering concepts that make
-            your project work.
-            <span className="mono planned-label">
-              IN DEVELOPMENT · A PREVIEW OF WHAT'S NEXT
-            </span>
+            Step through the path from the form to the HTTP response. The worker
+            can finish later.
           </p>
-        </ScrollReveal>
-        <div className="bento">
-          <ScrollReveal className="feature-panel feature-architecture">
-            <div className="feature-topline mono">
-              01 / THE BIG PICTURE <ArrowUpRight size={18} />
-            </div>
-            <ArchitectureIllustration compact />
-            <div className="feature-copy">
-              <h3>Architecture intelligence.</h3>
+          <RequestLifecycleIllustration />
+        </article>
+        <article className="spread">
+          <LearningConceptIllustration />
+          <div>
+            <h3>Study asynchronous work.</h3>
+            <p>
+              A queue lets a producer hand a job to a worker. Follow the note ID
+              into the worker to see where processing resumes.
+            </p>
+            <code className="file-ref">server/worker.ts</code>
+          </div>
+        </article>
+        <article className="spread">
+          <h3>Practice explaining a decision.</h3>
+          <div>
+            <p>
+              “What happens if the database write succeeds but the queue is
+              unavailable?”
+            </p>
+            <details>
+              <summary>Show interview hint</summary>
               <p>
-                See how the pieces fit. Explore the relationships between your
-                application's major components.
+                Consider what a retry could duplicate and how you might recover
+                the missing job.
               </p>
-            </div>
-          </ScrollReveal>
-          {features.map((feature, i) => (
-            <ScrollReveal
-              key={feature.type}
-              className={`feature-panel feature-${feature.type}`}
-              delay={(i % 2) * 0.08}
-            >
-              <div className="feature-topline mono">
-                0{i + 2} /{" "}
-                {
-                  [
-                    "THE DETAILS",
-                    "THE CONNECTIONS",
-                    "THE FOUNDATIONS",
-                    "THE CONVERSATION",
-                    "THE TAKEAWAY",
-                  ][i]
-                }
-                <ArrowUpRight size={16} />
-              </div>
-              <FeatureVisual type={feature.type} />
-              <div className="feature-copy">
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
+            </details>
+          </div>
+        </article>
       </div>
     </section>
   );

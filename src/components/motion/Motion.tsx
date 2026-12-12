@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import Lenis from "lenis";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 import { ScrollContext } from "../../hooks/useSmoothScroll";
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenis = useRef<Lenis | null>(null);
@@ -35,29 +35,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function ScrollReveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref, { once: true, amount: 0.12 });
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      animate={visible ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.65, delay }}
-    >
-      {children}
-    </motion.div>
-  );
+export function ScrollReveal({ children, className = "" }: { children: ReactNode; className?: string; delay?: number }) {
+  return <div className={className}>{children}</div>;
 }
 export function AnimatedVisual({
   children,

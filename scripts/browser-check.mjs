@@ -117,9 +117,9 @@ assert.equal(
 );
 assert.equal(
   await page
-    .locator(".flow-packets")
+    .locator(".sheet")
     .first()
-    .evaluate((el) => getComputedStyle(el).display),
+    .evaluate((el) => getComputedStyle(el).animationName),
   "none",
 );
 await page.keyboard.press("Tab");

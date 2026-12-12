@@ -25,7 +25,6 @@ export function Footer() {
         <span>
           Built for developers who want to understand what they build.
         </span>
-        <span className="mono">THOUGHTFULLY ENGINEERED ↗</span>
       </div>
     </footer>
   );

@@ -51,7 +51,7 @@ export function RepositoryInput() {
       )}
       <p id="repository-note" className="input-note">
         <span className="tiny-lock">◇</span> Public repositories. No signup
-        required. <span className="preview-note">Phase 1 · Preview</span>
+        required.
       </p>
     </form>
   );
