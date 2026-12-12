@@ -2,6 +2,9 @@ import {chromium,expect as baseExpect} from '@playwright/test';
 import {readFile,writeFile} from 'node:fs/promises';
 const expect=baseExpect.configure({timeout:30000});
 const fixture=JSON.parse(await readFile('public/fixtures/field-notes.json','utf8'));
+// This suite exercises real-analysis behavior with mocked provider responses.
+fixture.fixture=false;
+fixture.repository='https://github.com/test/project';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[],checks=[];page.on('pageerror',e=>errors.push(e.message));

@@ -50,16 +50,18 @@ Selected redacted source goes to Gemini for initial enrichment when configured a
 
 ## Test the workflow
 
-1. Open **http://127.0.0.1:5173/analyze?example=1** for the labeled offline fixture. It requires no provider; live AI is disabled for this example.
+1. Click **Try a demo** in the navbar, or open **http://127.0.0.1:5173/analyze/demo**. The pre-analyzed Field Notes workspace requires only the frontend, with no backend, GitHub scan or AI calls. The older `?example=1` URL still works.
 2. Explore architecture: select nodes/edges, change system/component/dependency views, search, filter, change layout and export SVG. Inspector actions lead to source, lessons and assessments.
 3. Play and scrub a flow. Follow evidence links to highlighted source lines.
 4. Study a lesson and answer an assessment. Studied lessons and demonstrated objective checks are tracked separately.
 5. Start a mock interview, submit an answer for self-review and export the report. Live repositories also support grounded feedback and adaptive follow-ups.
 6. Use **Export → Download complete JSON**. Open `/analyze` and import it; check that progress and assessment/interview history remain.
-7. Optionally enable browser storage in the export panel. Reload `/analyze` and restore the saved analysis; subsequent progress continues saving automatically. Clearing local analysis removes the saved workspace.
+7. Optionally enable browser storage in the export panel. Demo progress uses its own slot and restores on `/analyze/demo`; real analyses restore through `/analyze`. Subsequent progress continues saving automatically. Clearing a demo leaves your real analysis untouched.
 8. Return home and analyze a small public repository, such as `sindresorhus/p-limit`. Watch actual stages, open partial analysis while AI runs and request an explanation from a source file.
 
 ## Automated checks
+
+The demo bundle uses schema version 1.0 and the real source in `backend/tests/fixtures/field-notes`. Regenerate it with `backend/.venv/Scripts/python.exe backend/generate_fixture.py`; authored source notes live in `backend/demo_content.py`. The local identity `local:field-notes` is accepted only for labeled examples. Written demo answers use reference answers and rubrics, never live grading. Authentication, deployment and external search are not implemented by this controlled example.
 
 ```powershell
 npm.cmd run lint
@@ -69,6 +71,8 @@ backend/.venv/Scripts/python.exe -m pytest backend/tests -q
 ```
 
 With the frontend running and Chrome installed:
+
+Run `node scripts/demo-check.mjs` to verify offline requests, real/demo state isolation, reference feedback, exports, refresh and responsive themes.
 
 ```powershell
 node scripts/workspace-check.mjs

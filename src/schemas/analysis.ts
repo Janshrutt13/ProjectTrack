@@ -51,7 +51,9 @@ export const explanationSchema = z
     classification: z.enum(["inferred", "suggested"]),
     rubricFeedback: z.array(text),
     followUp: text,
-    verdict:z.enum(['correct','partial','incorrect','not_evaluated']).default('not_evaluated'),
+    verdict: z
+      .enum(["correct", "partial", "incorrect", "not_evaluated"])
+      .default("not_evaluated"),
   })
   .strict();
 export const bundleSchema = z
@@ -266,6 +268,7 @@ export const bundleSchema = z
     )
       fail("Duplicate identifiers");
     if (
+      !(b.fixture && b.repository === "local:field-notes") &&
       !/^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/.test(b.repository)
     )
       fail("Invalid repository URL");
@@ -301,8 +304,10 @@ export const bundleSchema = z
       check(f.evidenceIds, evidence, "evidence");
       if (
         f.path.startsWith("/") ||
-        f.path.split('/').includes("..") ||
-        f.path.includes("\\") || f.path.includes(':') || f.path.includes('\0')
+        f.path.split("/").includes("..") ||
+        f.path.includes("\\") ||
+        f.path.includes(":") ||
+        f.path.includes("\0")
       )
         fail("Unsafe source path");
       for (const s of f.symbols)
@@ -332,17 +337,36 @@ export const bundleSchema = z
         (q.correctIndex < 0 || q.correctIndex >= q.options.length)
       )
         fail("Invalid answer index");
-      if(q.options.length>0&&q.correctIndex===null)fail('Missing objective answer');
+      if (q.options.length > 0 && q.correctIndex === null)
+        fail("Missing objective answer");
     }
-    const visiting=new Set<string>(),visited=new Set<string>();
-    const lessonMap=new Map(b.learningModules.map(m=>[m.id,m]));
-    function visit(id:string){if(visiting.has(id)){fail('Cyclic lesson prerequisites');return;}if(visited.has(id))return;visiting.add(id);for(const dep of lessonMap.get(id)?.prerequisites??[])visit(dep);visiting.delete(id);visited.add(id);}
-    for(const id of modules)visit(id);
-    const questions=new Set(b.assessmentQuestions.map(q=>q.id));
-    for(const attempt of b.assessmentHistory)check([attempt.questionId],questions,'assessment history');
-    for(const turn of b.interviewHistory)check(turn.evidenceIds,evidence,'interview history');
-    for(const t of b.techStack)check(t.evidenceIds,evidence,'technology');
-    if(modules.size!==b.learningModules.length||questions.size!==b.assessmentQuestions.length||new Set(b.importantCode.map(f=>f.id)).size!==b.importantCode.length)fail('Duplicate entity IDs');
+    const visiting = new Set<string>(),
+      visited = new Set<string>();
+    const lessonMap = new Map(b.learningModules.map((m) => [m.id, m]));
+    function visit(id: string) {
+      if (visiting.has(id)) {
+        fail("Cyclic lesson prerequisites");
+        return;
+      }
+      if (visited.has(id)) return;
+      visiting.add(id);
+      for (const dep of lessonMap.get(id)?.prerequisites ?? []) visit(dep);
+      visiting.delete(id);
+      visited.add(id);
+    }
+    for (const id of modules) visit(id);
+    const questions = new Set(b.assessmentQuestions.map((q) => q.id));
+    for (const attempt of b.assessmentHistory)
+      check([attempt.questionId], questions, "assessment history");
+    for (const turn of b.interviewHistory)
+      check(turn.evidenceIds, evidence, "interview history");
+    for (const t of b.techStack) check(t.evidenceIds, evidence, "technology");
+    if (
+      modules.size !== b.learningModules.length ||
+      questions.size !== b.assessmentQuestions.length ||
+      new Set(b.importantCode.map((f) => f.id)).size !== b.importantCode.length
+    )
+      fail("Duplicate entity IDs");
     check(
       [...b.learningProgress.studied, ...b.learningProgress.mastered],
       modules,

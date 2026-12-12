@@ -179,6 +179,7 @@ export default function Architecture() {
     ariaLabel: `${n.label}: ${n.responsibility}`,
   }));
   function exportDiagram() {
+    if (!bundle) return;
     const escape = (v: string) =>
       v.replace(
         /[&<>"']/g,
@@ -194,8 +195,10 @@ export default function Architecture() {
     const width = Math.max(600, ...flowNodes.map((n) => n.position.x + 240)),
       height = Math.max(300, ...flowNodes.map((n) => n.position.y + 130));
     download(
-      "projecttrack-architecture.svg",
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#f5f5f0"/>${edges
+      bundle.fixture
+        ? "projecttrack-demo-example.svg"
+        : "projecttrack-architecture.svg",
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><title>${bundle.fixture ? "ProjectTrack demo example" : "ProjectTrack architecture"}</title><rect width="100%" height="100%" fill="#f5f5f0"/>${edges
         .map((e) => {
           const a = positions[e.source],
             b = positions[e.target];

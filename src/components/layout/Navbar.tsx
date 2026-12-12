@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { site } from "../../config/site";
 import { Button } from "../ui/button";
@@ -36,6 +36,7 @@ export function Navbar() {
     }
   });
   const scroll = useSmoothScroll();
+  const navigate = useNavigate();
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     try {
@@ -79,11 +80,8 @@ export function Navbar() {
           >
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </Button>
-          <Button
-            className="nav-cta"
-            onClick={() => scroll("#repository", true)}
-          >
-            Analyze repository <ArrowUpRight size={15} />
+          <Button className="nav-cta" onClick={() => navigate("/analyze/demo")}>
+            Try a demo <ArrowUpRight size={15} />
           </Button>
           <Button
             variant="ghost"
@@ -118,11 +116,11 @@ export function Navbar() {
           ))}
           <button
             onClick={() => {
-              scroll("#repository", true);
+              navigate("/analyze/demo");
               setMenu(false);
             }}
           >
-            Analyze repository
+            Try a demo
           </button>
         </nav>
       )}

@@ -4,6 +4,7 @@ import { useWorkspace } from "../../store/workspace";
 import { requestAI } from "../../services/analysis";
 import { sourceUrl } from "../../features/analysis/exports";
 import { cacheKey } from "../../services/cacheKey";
+import { Link } from "react-router-dom";
 import type { Explanation } from "../../schemas/analysis";
 export function Empty({
   title,
@@ -86,6 +87,60 @@ export function AIAssist({
     };
   }, [signature]);
   if (!bundle) return null;
+  if (bundle.fixture) {
+    const references = [
+      ...new Set(
+        ids.map((id) => bundle.evidence.find((e) => e.id === id)?.path),
+      ),
+    ].flatMap((path) => {
+      const reference = bundle.generatedExplanations[`demo:${path}`];
+      return reference ? [reference] : [];
+    });
+    const evaluation = action === "evaluate" || action === "interview";
+    return (
+      <div className="ai-assist">
+        <details className="ws-prose ai-result">
+          <summary>
+            {evaluation
+              ? "Review demo reference and rubric"
+              : "Explore prewritten explanation"}
+          </summary>
+          <p className="ws-label">
+            Demo reference · prepared from the bundled source
+          </p>
+          {evaluation && (
+            <p>
+              This is self-review, not live grading. Compare your answer with
+              the question’s rubric and the source notes below.
+            </p>
+          )}
+          {references.map((reference) => (
+            <section key={reference.title}>
+              <h3>{reference.title}</h3>
+              <p>{reference.text}</p>
+              {reference.rubricFeedback.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+              <EvidenceLinks ids={reference.evidenceIds} />
+              <p>
+                <strong>Practice scenario:</strong> {reference.followUp}
+              </p>
+            </section>
+          ))}
+          {!references.length && (
+            <p>No prewritten explanation is available for this selection.</p>
+          )}
+          <p>
+            Custom AI explanations, grading and adaptive follow-ups require your
+            own repository analysis.{" "}
+            <Link to="/?focus=repository#repository">
+              Analyze your repository →
+            </Link>
+          </p>
+        </details>
+      </div>
+    );
+  }
   const key = digest.signature === signature ? digest.key : "";
   const result =
     resultKey === key || bundle.generatedExplanations[key]

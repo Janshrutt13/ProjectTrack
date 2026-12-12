@@ -14,7 +14,10 @@ export async function saveLocal(bundle: AnalysisBundle) {
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction("analysis", "readwrite");
-      tx.objectStore("analysis").put(bundle, "current");
+      tx.objectStore("analysis").put(
+        bundle,
+        bundle.fixture ? "demo" : "current",
+      );
       tx.oncomplete = () => resolve();
       tx.onerror = () =>
         reject(
@@ -27,14 +30,14 @@ export async function saveLocal(bundle: AnalysisBundle) {
     db.close();
   }
 }
-export async function loadLocal() {
+export async function loadLocal(demo = false) {
   const db = await database();
   try {
     return await new Promise<AnalysisBundle | null>((resolve, reject) => {
       const r = db
         .transaction("analysis")
         .objectStore("analysis")
-        .get("current");
+        .get(demo ? "demo" : "current");
       r.onsuccess = () => {
         try {
           resolve(r.result ? parseBundle(r.result) : null);
@@ -52,12 +55,12 @@ export async function loadLocal() {
     db.close();
   }
 }
-export async function clearLocal() {
+export async function clearLocal(demo = false) {
   const db = await database();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction("analysis", "readwrite");
-      tx.objectStore("analysis").clear();
+      tx.objectStore("analysis").delete(demo ? "demo" : "current");
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(new Error("Could not clear local storage."));
     });

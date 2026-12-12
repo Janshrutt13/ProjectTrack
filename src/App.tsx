@@ -12,10 +12,9 @@ export default function App() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title =
-      pathname === "/analyze"
-        ? "Repository workspace — ProjectTrack"
-        : "ProjectTrack — Understand what you build";
+    document.title = pathname.startsWith("/analyze")
+      ? "Repository workspace — ProjectTrack"
+      : "ProjectTrack — Understand what you build";
   }, [pathname]);
   return (
     <MotionConfig reducedMotion="user">
@@ -29,7 +28,7 @@ export default function App() {
           }
         />
         <Route
-          path="/analyze"
+          path="/analyze/*"
           element={
             <Suspense
               fallback={

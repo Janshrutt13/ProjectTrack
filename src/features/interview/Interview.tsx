@@ -310,7 +310,9 @@ export default function Interview() {
                 disabled={!answer.trim() || submitted}
                 onClick={() =>
                   save(
-                    "Saved for self-review; no AI evaluation performed. Compare your response against the explicit rubric and source. Request AI feedback to identify specific strengths and omissions.",
+                    bundle.fixture
+                      ? `Demo reference answer (not graded): ${question.explanation}\nCompare your answer against the rubric and source. Adaptive AI feedback is unavailable in the demo.`
+                      : "Saved for self-review; no AI evaluation performed. Compare your response against the explicit rubric and source. Request AI feedback to identify specific strengths and omissions.",
                   )
                 }
               >

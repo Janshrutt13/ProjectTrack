@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0",
-  "repository": "https://github.com/projecttrack-fixtures/field-notes",
+  "repository": "local:field-notes",
   "branch": "fixture",
   "commitSha": "4beda65dd72ca19e46b46a9abba2f49778b76365",
-  "analyzedAt": "2026-12-05T19:26:14.250753+00:00",
+  "analyzedAt": "2026-12-11T09:20:53.201525+00:00",
   "fixture": true,
-  "overview": "field-notes contains 7 JavaScript/TypeScript source files and 10 resolved import relationships. Detected responsibilities: api route, database, frontend, service, utility module, worker. Repository description (author supplied, not independently verified): Source-only note-taking example for UI development and automated tests.",
+  "overview": "Field Notes is a controlled, source-only note-taking example: a React form calls an Express API, a service persists a note through Prisma, and BullMQ hands work to a background worker. Explore the actual bundled source, its failure boundaries and proposed improvements. This is not a deployed GitHub project; authentication, a database schema, connection configuration and a real search integration are intentionally absent.",
   "techStack": [
     {
       "name": "react",
@@ -660,6 +660,75 @@
   },
   "systemFlows": [
     {
+      "id": "demo-save-note",
+      "title": "Save a note and process its queued work",
+      "classification": "inferred",
+      "description": "Source-informed request and background-work walkthrough. The worker runs asynchronously; enqueueing does not prove completion.",
+      "steps": [
+        {
+          "nodeId": "file-26ad4b834941d9",
+          "title": "A controlled React form",
+          "explanation": "App keeps the title in React state. Submission prevents the browser default and calls createNote. The source does not await or catch that promise, display a pending state, or show a saved note. A successful request is not proof of a complete user experience.",
+          "evidenceIds": [
+            "ev-6936c3406d1dda",
+            "ev-f36bdf463c1a63",
+            "ev-6c684f1c915414",
+            "ev-5a271f1fadf05b"
+          ]
+        },
+        {
+          "nodeId": "file-25d66d74617fe2",
+          "title": "The HTTP boundary",
+          "explanation": "createNote POSTs JSON to /api/notes with the JSON content type. It checks response.ok before parsing the response body. A non-success status becomes a generic error. This keeps transport concerns out of the form, but discards the API’s more specific error message.",
+          "evidenceIds": [
+            "ev-febecb7380a9e1",
+            "ev-1f99d2451c0d0c"
+          ]
+        },
+        {
+          "nodeId": "file-786114c6ebf98e",
+          "title": "Validation before the service call",
+          "explanation": "Express parses JSON, registers POST /api/notes, checks that title is a string, then awaits saveNote and returns 201. Exceptions are passed to next. There is no custom error middleware or authentication in this example. Empty strings pass this type check; validation is intentionally limited.",
+          "evidenceIds": [
+            "ev-6f7e018055f07a",
+            "ev-b8665ce3b3155e",
+            "ev-f0406f72b4e15f",
+            "ev-e3c2b3a7955520"
+          ]
+        },
+        {
+          "nodeId": "file-d9ffe682d09ae6",
+          "title": "Persistence and queue publication are separate writes",
+          "explanation": "saveNote awaits prisma.note.create, then awaits indexQueue.add before returning the saved note. The database write and queue publication are not one transaction. A queue failure can leave a persisted note while the HTTP caller receives an error. An outbox is a possible improvement, not an implemented feature.",
+          "evidenceIds": [
+            "ev-531324fb416100",
+            "ev-8d513bb24127ea",
+            "ev-055b30b97fdb49",
+            "ev-198ff759800f7f"
+          ]
+        },
+        {
+          "nodeId": "file-cf23a46cb3cb13",
+          "title": "A named background queue",
+          "explanation": "queue exports a BullMQ Queue named notes. The service publishes index-note jobs with a noteId payload. The matching worker uses the same queue name. Connection settings, retry policies and retention rules are not configured in the supplied source.",
+          "evidenceIds": [
+            "ev-e474f22d7922a0",
+            "ev-bc7d6364473c91"
+          ]
+        },
+        {
+          "nodeId": "file-fc98b43b65e021",
+          "title": "Asynchronous work reads the persisted note",
+          "explanation": "The notes worker looks up the job’s noteId with Prisma. It throws when the note is absent; otherwise it returns a lowercased title as indexedTitle. It does not write to an external search service. The HTTP route waits for enqueueing, not worker completion.",
+          "evidenceIds": [
+            "ev-d09cbca1a75b78",
+            "ev-91a9e45f53281d",
+            "ev-3340940825fb89"
+          ]
+        }
+      ]
+    },
+    {
       "id": "flow-a9f757e9ede023",
       "title": "Dependency walkthrough: index.ts",
       "classification": "inferred",
@@ -975,11 +1044,11 @@
       "title": "Request boundaries: index.ts",
       "objective": "Explain the responsibility and dependencies of server/index.ts.",
       "concept": "Request boundaries",
-      "explanation": "A route connects an HTTP method and URL to a handler. Inspect the handler and middleware to understand validation, authorization and response behavior.",
-      "application": "The parsed source at server/index.ts contains 0 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
-      "tradeoff": "A thin route separates transport details from reusable logic, but too many layers can obscure control flow.",
+      "explanation": "Express parses JSON, registers POST /api/notes, checks that title is a string, then awaits saveNote and returns 201. Exceptions are passed to next. There is no custom error middleware or authentication in this example. Empty strings pass this type check; validation is intentionally limited.",
+      "application": "Read server/index.ts, then trace its caller and dependency using the architecture view.",
+      "tradeoff": "Separating responsibilities makes each module easier to inspect, but coordinating network, database and queue failures requires explicit recovery behavior. That recovery is not implemented here.",
       "misconception": "A route declaration alone does not prove authentication or input validation.",
-      "checkpoint": "Which source file supports the component “index.ts”?",
+      "checkpoint": "Compare a missing title with an empty title. Which reaches saveNote, and what validation would you add?",
       "prerequisites": [],
       "nodeIds": [
         "file-786114c6ebf98e"
@@ -998,11 +1067,11 @@
       "title": "Separating responsibilities: notes.service.ts",
       "objective": "Explain the responsibility and dependencies of server/notes.service.ts.",
       "concept": "Separating responsibilities",
-      "explanation": "A service module groups application operations behind an interface. Read its callers and effects before deciding whether the boundary is useful.",
-      "application": "The parsed source at server/notes.service.ts contains 1 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
-      "tradeoff": "Separation enables reuse and testing while adding indirection.",
+      "explanation": "saveNote awaits prisma.note.create, then awaits indexQueue.add before returning the saved note. The database write and queue publication are not one transaction. A queue failure can leave a persisted note while the HTTP caller receives an error. An outbox is a possible improvement, not an implemented feature.",
+      "application": "Read server/notes.service.ts, then trace its caller and dependency using the architecture view.",
+      "tradeoff": "Separating responsibilities makes each module easier to inspect, but coordinating network, database and queue failures requires explicit recovery behavior. That recovery is not implemented here.",
       "misconception": "A service name does not prove a separately deployed microservice.",
-      "checkpoint": "Which source file supports the component “notes.service.ts”?",
+      "checkpoint": "Redis fails after the database write. Explain the partial success and the duplicate-note risk if the caller retries.",
       "prerequisites": [
         "lesson-file-786114c6ebf98e"
       ],
@@ -1023,11 +1092,11 @@
       "title": "Module boundaries: queue.ts",
       "objective": "Explain the responsibility and dependencies of server/queue.ts.",
       "concept": "Module boundaries",
-      "explanation": "A module exports functionality for other modules to import. An import is a dependency relationship, not proof of a runtime call or its timing.",
-      "application": "The parsed source at server/queue.ts contains 0 named symbols and 1 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
-      "tradeoff": "A narrow public interface reduces coupling; excessive fragmentation adds navigation overhead.",
+      "explanation": "queue exports a BullMQ Queue named notes. The service publishes index-note jobs with a noteId payload. The matching worker uses the same queue name. Connection settings, retry policies and retention rules are not configured in the supplied source.",
+      "application": "Read server/queue.ts, then trace its caller and dependency using the architecture view.",
+      "tradeoff": "Separating responsibilities makes each module easier to inspect, but coordinating network, database and queue failures requires explicit recovery behavior. That recovery is not implemented here.",
       "misconception": "An import graph is not a runtime trace.",
-      "checkpoint": "Which source file supports the component “queue.ts”?",
+      "checkpoint": "What happens if publication succeeds while the worker is unavailable? Separate enqueue success from processing completion.",
       "prerequisites": [
         "lesson-file-786114c6ebf98e"
       ],
@@ -1048,11 +1117,11 @@
       "title": "Persistence boundaries: storage.ts",
       "objective": "Explain the responsibility and dependencies of server/storage.ts.",
       "concept": "Persistence boundaries",
-      "explanation": "A persistence layer translates application operations into stored state. Query calls identify a data boundary; transaction and isolation guarantees require additional evidence.",
-      "application": "The parsed source at server/storage.ts contains 0 named symbols and 1 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
-      "tradeoff": "Centralized persistence logic simplifies consistency but can create a coupling point.",
+      "explanation": "storage exports one PrismaClient instance for the service and worker to import. Centralizing client construction avoids repeating setup at call sites. This source-only example has no Prisma schema or connection configuration, so a database engine, constraints and deployment cannot be verified.",
+      "application": "Read server/storage.ts, then trace its caller and dependency using the architecture view.",
+      "tradeoff": "Separating responsibilities makes each module easier to inspect, but coordinating network, database and queue failures requires explicit recovery behavior. That recovery is not implemented here.",
       "misconception": "An installed database client does not prove that every write is transactional.",
-      "checkpoint": "Which source file supports the component “storage.ts”?",
+      "checkpoint": "Which extra files would you inspect before claiming that note titles are unique or that a particular database engine is used?",
       "prerequisites": [
         "lesson-file-786114c6ebf98e"
       ],
@@ -1073,11 +1142,11 @@
       "title": "Asynchronous processing: worker.ts",
       "objective": "Explain the responsibility and dependencies of server/worker.ts.",
       "concept": "Asynchronous processing",
-      "explanation": "A worker processes tasks separately from the caller. Inspect the queue API and its consumers to determine acknowledgement and retry behavior.",
-      "application": "The parsed source at server/worker.ts contains 0 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
-      "tradeoff": "Background work improves responsiveness but requires explicit failure and duplicate-processing policies.",
+      "explanation": "The notes worker looks up the job’s noteId with Prisma. It throws when the note is absent; otherwise it returns a lowercased title as indexedTitle. It does not write to an external search service. The HTTP route waits for enqueueing, not worker completion.",
+      "application": "Read server/worker.ts, then trace its caller and dependency using the architecture view.",
+      "tradeoff": "Separating responsibilities makes each module easier to inspect, but coordinating network, database and queue failures requires explicit recovery behavior. That recovery is not implemented here.",
       "misconception": "Using a queue does not automatically guarantee exactly-once processing.",
-      "checkpoint": "Which source file supports the component “worker.ts”?",
+      "checkpoint": "The note is deleted before a queued job runs. Explain the failure path and propose an explicit retry or discard policy.",
       "prerequisites": [
         "lesson-file-786114c6ebf98e"
       ],
@@ -1098,11 +1167,11 @@
       "title": "Component composition: App.tsx",
       "objective": "Explain the responsibility and dependencies of src/App.tsx.",
       "concept": "Component composition",
-      "explanation": "A component separates a reusable part of the interface. Imports show which implementations it depends on; they do not prove when a component renders.",
-      "application": "The parsed source at src/App.tsx contains 1 named symbols and 2 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
-      "tradeoff": "Smaller components improve reuse but add interfaces to maintain.",
+      "explanation": "App keeps the title in React state. Submission prevents the browser default and calls createNote. The source does not await or catch that promise, display a pending state, or show a saved note. A successful request is not proof of a complete user experience.",
+      "application": "Read src/App.tsx, then trace its caller and dependency using the architecture view.",
+      "tradeoff": "Separating responsibilities makes each module easier to inspect, but coordinating network, database and queue failures requires explicit recovery behavior. That recovery is not implemented here.",
       "misconception": "An imported component is not necessarily rendered on every request.",
-      "checkpoint": "Which source file supports the component “App.tsx”?",
+      "checkpoint": "What would the user see if the network failed? Propose pending and error states without claiming they already exist.",
       "prerequisites": [
         "lesson-file-786114c6ebf98e"
       ],
@@ -1123,11 +1192,11 @@
       "title": "Module boundaries: client.ts",
       "objective": "Explain the responsibility and dependencies of src/client.ts.",
       "concept": "Module boundaries",
-      "explanation": "A module exports functionality for other modules to import. An import is a dependency relationship, not proof of a runtime call or its timing.",
-      "application": "The parsed source at src/client.ts contains 1 named symbols and 0 resolved dependencies. Inspect the cited source before drawing conclusions about runtime behavior.",
-      "tradeoff": "A narrow public interface reduces coupling; excessive fragmentation adds navigation overhead.",
+      "explanation": "createNote POSTs JSON to /api/notes with the JSON content type. It checks response.ok before parsing the response body. A non-success status becomes a generic error. This keeps transport concerns out of the form, but discards the API’s more specific error message.",
+      "application": "Read src/client.ts, then trace its caller and dependency using the architecture view.",
+      "tradeoff": "Separating responsibilities makes each module easier to inspect, but coordinating network, database and queue failures requires explicit recovery behavior. That recovery is not implemented here.",
       "misconception": "An import graph is not a runtime trace.",
-      "checkpoint": "Which source file supports the component “client.ts”?",
+      "checkpoint": "The API returns 400. Trace the thrown error back to the form and identify the missing error handler.",
       "prerequisites": [
         "lesson-file-786114c6ebf98e"
       ],
@@ -2079,5 +2148,138 @@
   },
   "assessmentHistory": [],
   "interviewHistory": [],
-  "generatedExplanations": {}
+  "generatedExplanations": {
+    "demo:README.md": {
+      "title": "The example’s documented scope",
+      "text": "The README identifies Field Notes as a controlled source-only fixture. It explicitly excludes a database schema, Redis connection configuration, authentication and deployment. These omissions limit what the analysis can conclude; they are not hidden implementations.",
+      "evidenceIds": [
+        "ev-0839852c45e59e"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "What additional evidence would you need before recommending this example for production?",
+      "verdict": "not_evaluated"
+    },
+    "demo:package.json": {
+      "title": "Declared dependencies versus working integrations",
+      "text": "The manifest declares React, Express, Prisma Client and BullMQ, with TypeScript as a development dependency. Declarations identify intended tools; imports corroborate usage. The manifest does not establish a running database, queue or deployment.",
+      "evidenceIds": [
+        "ev-a1880de5daa553",
+        "ev-db7bab4c905168"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "Explain why a dependency declaration alone cannot establish that an external service is configured or reachable.",
+      "verdict": "not_evaluated"
+    },
+    "demo:src/App.tsx": {
+      "title": "A controlled React form",
+      "text": "App keeps the title in React state. Submission prevents the browser default and calls createNote. The source does not await or catch that promise, display a pending state, or show a saved note. A successful request is not proof of a complete user experience.",
+      "evidenceIds": [
+        "ev-6936c3406d1dda",
+        "ev-f36bdf463c1a63",
+        "ev-6c684f1c915414",
+        "ev-5a271f1fadf05b"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "What would the user see if the network failed? Propose pending and error states without claiming they already exist.",
+      "verdict": "not_evaluated"
+    },
+    "demo:src/client.ts": {
+      "title": "The HTTP boundary",
+      "text": "createNote POSTs JSON to /api/notes with the JSON content type. It checks response.ok before parsing the response body. A non-success status becomes a generic error. This keeps transport concerns out of the form, but discards the API’s more specific error message.",
+      "evidenceIds": [
+        "ev-febecb7380a9e1",
+        "ev-1f99d2451c0d0c"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "The API returns 400. Trace the thrown error back to the form and identify the missing error handler.",
+      "verdict": "not_evaluated"
+    },
+    "demo:server/index.ts": {
+      "title": "Validation before the service call",
+      "text": "Express parses JSON, registers POST /api/notes, checks that title is a string, then awaits saveNote and returns 201. Exceptions are passed to next. There is no custom error middleware or authentication in this example. Empty strings pass this type check; validation is intentionally limited.",
+      "evidenceIds": [
+        "ev-6f7e018055f07a",
+        "ev-b8665ce3b3155e",
+        "ev-f0406f72b4e15f",
+        "ev-e3c2b3a7955520"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "Compare a missing title with an empty title. Which reaches saveNote, and what validation would you add?",
+      "verdict": "not_evaluated"
+    },
+    "demo:server/notes.service.ts": {
+      "title": "Persistence and queue publication are separate writes",
+      "text": "saveNote awaits prisma.note.create, then awaits indexQueue.add before returning the saved note. The database write and queue publication are not one transaction. A queue failure can leave a persisted note while the HTTP caller receives an error. An outbox is a possible improvement, not an implemented feature.",
+      "evidenceIds": [
+        "ev-531324fb416100",
+        "ev-8d513bb24127ea",
+        "ev-055b30b97fdb49",
+        "ev-198ff759800f7f"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "Redis fails after the database write. Explain the partial success and the duplicate-note risk if the caller retries.",
+      "verdict": "not_evaluated"
+    },
+    "demo:server/storage.ts": {
+      "title": "A shared Prisma client",
+      "text": "storage exports one PrismaClient instance for the service and worker to import. Centralizing client construction avoids repeating setup at call sites. This source-only example has no Prisma schema or connection configuration, so a database engine, constraints and deployment cannot be verified.",
+      "evidenceIds": [
+        "ev-397c0e9f7a0192",
+        "ev-73c088cc6c3e0f"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "Which extra files would you inspect before claiming that note titles are unique or that a particular database engine is used?",
+      "verdict": "not_evaluated"
+    },
+    "demo:server/queue.ts": {
+      "title": "A named background queue",
+      "text": "queue exports a BullMQ Queue named notes. The service publishes index-note jobs with a noteId payload. The matching worker uses the same queue name. Connection settings, retry policies and retention rules are not configured in the supplied source.",
+      "evidenceIds": [
+        "ev-e474f22d7922a0",
+        "ev-bc7d6364473c91"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "What happens if publication succeeds while the worker is unavailable? Separate enqueue success from processing completion.",
+      "verdict": "not_evaluated"
+    },
+    "demo:server/worker.ts": {
+      "title": "Asynchronous work reads the persisted note",
+      "text": "The notes worker looks up the job’s noteId with Prisma. It throws when the note is absent; otherwise it returns a lowercased title as indexedTitle. It does not write to an external search service. The HTTP route waits for enqueueing, not worker completion.",
+      "evidenceIds": [
+        "ev-d09cbca1a75b78",
+        "ev-91a9e45f53281d",
+        "ev-3340940825fb89"
+      ],
+      "classification": "inferred",
+      "rubricFeedback": [
+        "Separate behavior visible in the source from a proposed improvement. Cite the relevant lines and explain the failure boundary."
+      ],
+      "followUp": "The note is deleted before a queued job runs. Explain the failure path and propose an explicit retry or discard policy.",
+      "verdict": "not_evaluated"
+    }
+  }
 }

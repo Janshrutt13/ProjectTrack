@@ -68,8 +68,9 @@ export default function Assessments() {
       <span className="ws-label">LEARN / ASSESSMENTS</span>
       <h1>Show what you understand.</h1>
       <p className="ws-intro">
-        Objective questions are checked locally. Written reasoning uses an
-        explicit rubric and requires the configured AI provider.
+        {bundle.fixture
+          ? "Objective questions are checked locally. Written answers use a reference answer and rubric for self-review; no live grading."
+          : "Objective questions are checked locally. Written reasoning uses an explicit rubric and requires the configured AI provider."}
       </p>
       <div className="assessment-layout">
         <aside className="question-list">
@@ -151,6 +152,19 @@ export default function Assessments() {
               }
             >
               Check answer
+            </button>
+          ) : bundle.fixture ? (
+            <button
+              className="ws-button primary"
+              disabled={!answer.trim()}
+              onClick={() =>
+                record(
+                  "self-review",
+                  `Reference answer (not graded): ${question.explanation}\nRubric: ${question.rubric.join("; ")}`,
+                )
+              }
+            >
+              Save and show reference answer
             </button>
           ) : (
             answer.trim() && (

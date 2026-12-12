@@ -4,6 +4,9 @@
   line-height: 1.6;
   color: var(--text);
 }
+.workspace {
+  animation: inspector-in 0.2s ease;
+}
 .workspace p,
 .analysis-entry p {
   font-size: 14px;
@@ -1730,6 +1733,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .workspace,
   .ws-inspector {
     animation: none;
   }

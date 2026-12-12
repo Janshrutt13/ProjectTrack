@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   Upload,
@@ -20,7 +20,8 @@ import "../styles/workspace.css";
 export function AnalysisPage() {
   const [params] = useSearchParams();
   const repo = parseRepository(params.get("repo") ?? "");
-  const demo = params.get("example") === "1";
+  const demo =
+    useLocation().pathname === "/analyze/demo" || params.get("example") === "1";
   const { bundle, setBundle, clear } = useWorkspace();
   const [status, setStatus] = useState("idle"),
     [stage, setStage] = useState("Preparing analysis"),
@@ -51,6 +52,7 @@ export function AnalysisPage() {
   }, []);
   useEffect(() => {
     let cancelled = false;
+    let restoreWorkspace: (() => void) | undefined;
     const controller = new AbortController();
     abort.current = controller;
     async function start() {
@@ -60,17 +62,44 @@ export function AnalysisPage() {
       if (cancelled) return;
       setRestoredFromBrowser(false);
       if (demo) {
+        const previous = useWorkspace.getState();
+        restoreWorkspace = () => useWorkspace.setState(previous);
+        clear();
+        setShowWorkspace(false);
+        setStatus("loading-demo");
         fetch("/fixtures/field-notes.json", { signal: controller.signal })
-          .then((r) => r.json())
-          .then((data) => {
+          .then((r) => {
+            if (!r.ok)
+              throw new Error(
+                "The demo bundle could not be loaded. Please retry.",
+              );
+            return r.json();
+          })
+          .then(async (data) => {
             if (!cancelled) {
-              setBundle(parseBundle(data));
+              const example = parseBundle(data);
+              const saved = await loadLocal(true).catch(() => null);
+              if (cancelled) return;
+              setRestoredFromBrowser(saved?.commitSha === example.commitSha);
+              setBundle(
+                saved?.commitSha === example.commitSha
+                  ? {
+                      ...example,
+                      learningProgress: saved.learningProgress,
+                      assessmentHistory: saved.assessmentHistory,
+                      interviewHistory: saved.interviewHistory,
+                    }
+                  : example,
+              );
               setShowWorkspace(true);
               setStatus("complete");
             }
           })
           .catch((e) => {
-            if (!cancelled) setError(e.message);
+            if (!cancelled) {
+              setError(e.message);
+              setStatus("error");
+            }
           });
       } else if (repo) {
         clear();
@@ -148,12 +177,16 @@ export function AnalysisPage() {
               );
           }
         });
+      } else if (useWorkspace.getState().bundle) {
+        setShowWorkspace(true);
+        setStatus("complete");
       }
     }
     void start();
     return () => {
       cancelled = true;
       controller.abort();
+      restoreWorkspace?.();
     };
   }, [repo, demo, attempt, setBundle, clear]);
   async function openImport(file?: File) {
@@ -173,6 +206,12 @@ export function AnalysisPage() {
     }
     if (upload.current) upload.current.value = "";
   }
+  if (demo && status === "loading-demo")
+    return (
+      <main className="not-found" role="status">
+        Opening demo workspace…
+      </main>
+    );
   if (bundle && showWorkspace)
     return (
       <Workspace
@@ -304,7 +343,15 @@ export function AnalysisPage() {
             )}
           </div>
         )}
-        {status !== "running" && status !== "partial" && (
+        {demo && !bundle && status === "complete" && (
+          <button
+            className="ws-button primary"
+            onClick={() => setAttempt((a) => a + 1)}
+          >
+            Restart demo
+          </button>
+        )}
+        {!demo && status !== "running" && status !== "partial" && (
           <section className="analysis-options">
             <button
               className="ws-button"
@@ -332,7 +379,7 @@ export function AnalysisPage() {
             >
               Restore saved analysis
             </button>
-            <Link className="ws-text-link" to="/analyze?example=1">
+            <Link className="ws-text-link" to="/analyze/demo">
               Explore the Field Notes example →
             </Link>
           </section>

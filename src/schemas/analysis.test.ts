@@ -4,6 +4,24 @@ import { parseBundle } from "./analysis";
 import { cacheKey } from "../services/cacheKey";
 import { systemGraph } from "../features/architecture/graphViews";
 describe("versioned analysis bundles", () => {
+  it("accepts local demo identity only for a labeled example", () => {
+    const b = structuredClone(fixture);
+    expect(parseBundle(b).repository).toBe("local:field-notes");
+    b.fixture = false;
+    expect(() => parseBundle(b)).toThrow();
+  });
+  it("includes source-backed offline notes for every demo source file", () => {
+    const b = parseBundle(fixture);
+    for (const file of b.importantCode) {
+      const reference = b.generatedExplanations[`demo:${file.path}`];
+      expect(reference?.verdict).toBe("not_evaluated");
+      expect(
+        reference.evidenceIds.every((id) =>
+          b.evidence.some((e) => e.id === id && e.path === file.path),
+        ),
+      ).toBe(true);
+    }
+  });
   it("rejects prerequisite cycles", () => {
     const b = structuredClone(fixture);
     b.learningModules[0].prerequisites = [b.learningModules[0].id];

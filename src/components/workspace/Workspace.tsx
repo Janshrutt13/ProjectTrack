@@ -128,7 +128,7 @@ export function Workspace({
         </div>
         <span className="workspace-status">
           {bundle.fixture
-            ? "Example fixture"
+            ? "Demo project"
             : status === "partial"
               ? "Partial analysis"
               : status === "cancelled"
@@ -182,8 +182,11 @@ export function Workspace({
       </header>
       {bundle.fixture && (
         <div className="fixture-banner">
-          EXAMPLE FIXTURE · Field Notes is a controlled source-only test
-          project. This is not an analysis of your submitted repository.
+          <strong>Demo project</strong> — You’re exploring a pre-analyzed
+          example repository.{" "}
+          <Link to="/?focus=repository#repository">
+            Analyze your repository →
+          </Link>
         </div>
       )}
       {status === "partial" && (
@@ -279,7 +282,7 @@ export function Workspace({
             className="ws-button"
             onClick={() => {
               setRemember(false);
-              void clearLocal()
+              void clearLocal(bundle.fixture)
                 .then(() => {
                   clear();
                 })
@@ -390,7 +393,9 @@ export function Workspace({
         <Inspector />
       </div>
       <div className="print-notes">
-        <h1>ProjectTrack learning notes</h1>
+        <h1>
+          ProjectTrack {bundle.fixture ? "demo example" : ""} learning notes
+        </h1>
         <p>
           {bundle.repository} · {bundle.commitSha}
         </p>
