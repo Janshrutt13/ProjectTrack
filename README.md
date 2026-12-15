@@ -49,6 +49,17 @@ backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.
 
 Visit [ProjectTrack](http://127.0.0.1:5173/) and enter a public GitHub URL or an owner and repository such as `sindresorhus/p-limit`. Select **Analyze repository**. The API retrieves a pinned snapshot and streams progress to the browser. Static results remain available if optional AI enrichment fails.
 
+### Backend build commands
+
+For a Python web service, select Python 3.13 to match the Docker image. Run `python -m pip install -r requirements.txt` from either directory below. The root file includes [backend/requirements.txt](backend/requirements.txt).
+
+| Working directory | Start command for a host that provides `PORT` |
+| --- | --- |
+| Repository root | `python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT` |
+| `backend/` | `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+
+For Docker, run `docker build -t projecttrack-api ./backend` from the repository root. The image listens on port 8000. Use `/api/health` for the health check.
+
 ### Configuration
 
 Static analysis works with the defaults. To enable optional services or change limits, copy [backend/.env.example](backend/.env.example) to `backend/.env` on first setup and restart the API after edits. Keep credentials on the server and out of version control and `VITE_*` variables.

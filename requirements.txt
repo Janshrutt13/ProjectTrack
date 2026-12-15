@@ -1,0 +1,2 @@
+# Allow Python build systems to install from the repository root.
+-r backend/requirements.txt
