@@ -47,13 +47,7 @@ function Detail({ index }: { index: number }) {
     </g>
   );
 }
-export function ExplodedSystemIllustration({
-  active,
-  layers,
-}: {
-  active: number;
-  layers: readonly string[];
-}) {
+export function ExplodedSystemIllustration({ active }: { active: number }) {
   return (
     <svg
       className="assembly"
@@ -73,6 +67,7 @@ export function ExplodedSystemIllustration({
         <g key={i} transform={"translate(0 " + i * 111 + ")"}>
           <g
             className="sheet"
+            data-active={active === i}
             style={{ "--shift": (1.5 - i) * 95 + "px" } as CSSProperties}
           >
             <g stroke="#590907" strokeWidth="1.7" strokeLinejoin="round">
@@ -97,9 +92,6 @@ export function ExplodedSystemIllustration({
                 fill="none"
               />
               <circle cx="431" cy="127" r="4" />
-              <text x="497" y="95" fontSize="16">
-                {layers[i]}
-              </text>
             </g>
           </g>
         </g>

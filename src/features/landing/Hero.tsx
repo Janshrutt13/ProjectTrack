@@ -1,13 +1,30 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { RepositoryInput } from "../repository/RepositoryInput";
 import { ExplodedSystemIllustration } from "../../components/illustrations/SystemPlates";
-const layers = ["Interface", "Logic", "Services", "Storage"];
-const notes = [
-  "Collects input and displays the result.",
-  "Checks the request and applies application rules.",
-  "Coordinates writes and background jobs.",
-  "Keeps the records that other layers read.",
+
+const layers = [
+  {
+    name: "Interface",
+    file: "src/App.tsx",
+    note: "The form sends the note title to the API client.",
+  },
+  {
+    name: "Logic",
+    file: "server/index.ts",
+    note: "The route checks the title before calling saveNote.",
+  },
+  {
+    name: "Services",
+    file: "server/notes.service.ts",
+    note: "The service saves the note, then queues its ID.",
+  },
+  {
+    name: "Storage",
+    file: "server/storage.ts",
+    note: "The service and worker share a Prisma client.",
+  },
 ];
+
 export function Hero() {
   const [active, setActive] = useState(0);
   return (
@@ -17,40 +34,39 @@ export function Hero() {
           <h1>
             <span>
               <b>You built it.</b>
-            </span>
+            </span>{" "}
             <span>
-              <b>Now</b>
-            </span>
-            <span>
-              <b>understand it.</b>
+              <b>Now understand it.</b>
             </span>
           </h1>
           <p>
-            Discover the architecture, decisions and engineering principles
-            behind your code. Turn your GitHub repository into an interactive
-            learning experience.
+            Turn a GitHub repository into an interactive architecture map.
+            Follow each connection to the code and practice explaining how it
+            works.
           </p>
           <RepositoryInput />
         </div>
         <figure className="cutaway">
-          <span className="outline-fig" aria-hidden="true">
-            01
-          </span>
-          <ExplodedSystemIllustration layers={layers} active={active} />
-          <figcaption>
-            <span>Fig. 01 / Software layers</span>
-            <div>
-              {layers.map((name, i) => (
-                <button
-                  key={name}
-                  aria-pressed={active === i}
-                  onClick={() => setActive(i)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-            <p aria-live="polite">{notes[active]}</p>
+          <div
+            className="layer-map"
+            role="group"
+            aria-label="Explore the Field Notes example"
+          >
+            <ExplodedSystemIllustration active={active} />
+            {layers.map(({ name }, i) => (
+              <button
+                key={name}
+                style={{ top: ((i * 111 + 87) / 606) * 100 + "%" }}
+                aria-pressed={active === i}
+                onClick={() => setActive(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <figcaption aria-live="polite">
+            <code>{layers[active].file}</code>
+            <p>{layers[active].note}</p>
           </figcaption>
         </figure>
       </div>

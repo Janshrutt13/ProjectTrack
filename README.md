@@ -1,108 +1,120 @@
-# ProjectTrack
+﻿# ProjectTrack
 
-A source-linked architecture and learning workspace for public GitHub JavaScript/TypeScript repositories. Includes real snapshot analysis, interactive graphs, flows, highlighted code, lessons, assessments, interview practice and curated resources.
+Explore the architecture of a public JavaScript or TypeScript repository, follow dependencies to their source lines, and practice explaining how the system works.
 
-No account, database or repository-code execution is required. The API processes bounded archives in memory. Progress stays in browser memory unless you opt into browser storage or export JSON.
+[Try the demo](#try-the-demo) · [Run the API](#analyze-a-repository) · [Configuration](#configuration) · [Development](#development)
 
-## Run locally on Windows
+![ProjectTrack landing page with the repository input and interactive software layers](docs/projecttrack.png)
 
-Open two terminals in this project folder. The installed environment is ready to use.
+## Try the demo
 
-**Terminal 1 — API**
+From the repository root, use Node.js 22.12+ and npm to start the frontend.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [Field Notes](http://127.0.0.1:5173/analyze/demo). The demo runs entirely in the browser using a bundled analysis. It works without an API key or a backend server.
+
+**Try following a saved note.** Open **System flows**, play the save sequence, then inspect `server/notes.service.ts` in **Code explorer**. The service writes to the database before publishing a job. What happens if publication fails? Use the lesson and interview rubric to check your explanation.
+
+| Workspace | What you can do |
+| --- | --- |
+| Architecture | Switch between system, component and dependency views. Select a connection to inspect its evidence. |
+| System flows and code | Step through a request and jump to highlighted lines at the analyzed commit. |
+| Learning path | Study concepts in context, mark lessons as studied and track knowledge checks separately. |
+| Assessments and interviews | Answer local quizzes, review written responses against rubrics and export a practice report. |
+| Export and restore | Save a complete JSON bundle, download Markdown notes or export an SVG diagram. |
+
+## Analyze a repository
+
+Keep the frontend running. In a second terminal, use Python 3.11–3.13 from the repository root.
+
+**Windows PowerShell**
 
 ```powershell
+py -m venv backend/.venv
+backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
 backend/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-**Terminal 2 — frontend**
+**macOS or Linux**
 
-```powershell
-npm.cmd run dev
+```sh
+python3 -m venv backend/.venv
+backend/.venv/bin/python -m pip install -r backend/requirements.txt
+backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-Open **http://127.0.0.1:5173**. Keep both terminals open; Ctrl+C stops a server. If a port is occupied, use the running server or stop it before restarting. Vite uses strict port 5173 so duplicate launches cannot silently move to an origin the API rejects. Vite proxies `/api` to port 8000.
+Visit [ProjectTrack](http://127.0.0.1:5173/) and enter a public GitHub URL or an owner and repository such as `sindresorhus/p-limit`. Select **Analyze repository**. The API retrieves a pinned snapshot and streams progress to the browser. Static results remain available if optional AI enrichment fails.
 
-For a fresh installation (Python 3.11–3.13 and Node 22+):
+### Configuration
 
-```powershell
-npm.cmd install
-py -m venv backend/.venv
-backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
-```
+Static analysis works with the defaults. To enable optional services or change limits, copy [backend/.env.example](backend/.env.example) to `backend/.env` on first setup and restart the API after edits. Keep credentials on the server and out of version control and `VITE_*` variables.
 
-Create `backend/.env` from `backend/.env.example` only if it does not already exist. Restart the API after changing its settings.
-
-## Environment
-
-Credentials belong only in `backend/.env`. Never put them in `VITE_*` variables or commit them.
-
-| Setting | Purpose |
+| Variable | Purpose |
 | --- | --- |
-| `GEMINI_API_KEY` | Initial AI enrichment and requested explanations/evaluations. Static analysis works without it. |
-| `GEMINI_MODEL` | A structured-output model available to your key. |
-| `GITHUB_TOKEN` | Optional; increases GitHub API allowance. Public repositories only. |
-| `CORS_ORIGINS` | Allowed frontend origins; localhost and 127.0.0.1 on port 5173 by default. |
-| `AI_MAX_OUTPUT_TOKENS` | Per-request output allowance; default 4096. |
-| `AI_MAX_REQUESTS_PER_HOUR` | Per-process provider budget; default 30. Initial enrichment uses two bounded requests. |
-| `MAX_*`, `RATE_LIMIT_PER_MINUTE` | Source, archive, concurrency and anonymous request limits. |
+| `GITHUB_TOKEN` | Optional GitHub API authentication for a higher request allowance. Only public repositories are supported. |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Enable enrichment, source explanations, written feedback and adaptive interview questions with a compatible model. |
+| `CORS_ORIGINS` | Comma-separated frontend origins. Defaults to localhost and 127.0.0.1 on port 5173. |
+| `AI_MAX_REQUESTS_PER_HOUR`, `AI_MAX_CONTEXT_CHARS`, `AI_MAX_OUTPUT_TOKENS` | Bound provider usage, input context and output length. |
+| `MAX_ARCHIVE_BYTES`, `MAX_EXTRACTED_BYTES`, `MAX_SOURCE_FILES`, `MAX_FILE_BYTES` | Limit archive and file processing. |
+| `MAX_CONCURRENT_ANALYSES`, `RATE_LIMIT_PER_MINUTE` | Bound concurrent jobs and requests per client IP. |
 
-Selected redacted source goes to Gemini for initial enrichment when configured and follow-up requests you initiate. Redaction is heuristic. JSON downloads include retained source and written answers; review before sharing.
+### Source handling and limits
 
-## Test the workflow
+- The API reads repository files in memory without installing dependencies or executing project code. Default limits include a 20 MB archive, 40 MB expanded content, 250 source files and 150 KB per file.
+- When Gemini is configured, initial enrichment and requested follow-ups can send selected source snippets to the provider. Automated redaction can miss sensitive content.
+- Graph edges reflect static source evidence. Dynamic imports, aliases and runtime dispatch can leave gaps. Inferred walkthroughs describe possible execution paths.
+- Progress stays in memory unless you enable browser storage or export it. Demo progress has its own storage slot. To reopen a saved project or import JSON, visit [the workspace](http://127.0.0.1:5173/analyze). Exports include retained source and written answers.
 
-1. Click **Try a demo** in the navbar, or open **http://127.0.0.1:5173/analyze/demo**. The pre-analyzed Field Notes workspace requires only the frontend, with no backend, GitHub scan or AI calls. The older `?example=1` URL still works.
-2. Explore architecture: select nodes/edges, change system/component/dependency views, search, filter, change layout and export SVG. Inspector actions lead to source, lessons and assessments.
-3. Play and scrub a flow. Follow evidence links to highlighted source lines.
-4. Study a lesson and answer an assessment. Studied lessons and demonstrated objective checks are tracked separately.
-5. Start a mock interview, submit an answer for self-review and export the report. Live repositories also support grounded feedback and adaptive follow-ups.
-6. Use **Export → Download complete JSON**. Open `/analyze` and import it; check that progress and assessment/interview history remain.
-7. Optionally enable browser storage in the export panel. Demo progress uses its own slot and restores on `/analyze/demo`; real analyses restore through `/analyze`. Subsequent progress continues saving automatically. Clearing a demo leaves your real analysis untouched.
-8. Return home and analyze a small public repository, such as `sindresorhus/p-limit`. Watch actual stages, open partial analysis while AI runs and request an explanation from a source file.
+## Development
 
-## Automated checks
+The React and TypeScript frontend uses Zustand for workspace state, React Flow and ELK for diagrams, and Shiki for source highlighting. The FastAPI backend parses JavaScript and TypeScript with Tree-sitter. Pydantic and Zod validate the versioned analysis bundle.
 
-The demo bundle uses schema version 1.0 and the real source in `backend/tests/fixtures/field-notes`. Regenerate it with `backend/.venv/Scripts/python.exe backend/generate_fixture.py`; authored source notes live in `backend/demo_content.py`. The local identity `local:field-notes` is accepted only for labeled examples. Written demo answers use reference answers and rubrics, never live grading. Authentication, deployment and external search are not implemented by this controlled example.
+| Path | Responsibility |
+| --- | --- |
+| [src/features](src/features) | Landing page and workspace views |
+| [src/services](src/services) | Streaming API client, imports and browser persistence |
+| [src/schemas/analysis.ts](src/schemas/analysis.ts) | Client-side bundle validation |
+| [backend/app](backend/app) | Snapshot retrieval, analysis, AI integration and API routes |
+| [backend/tests/fixtures/field-notes](backend/tests/fixtures/field-notes) | Controlled source for the demo |
+| [scripts](scripts) | Browser checks and integration diagnostics |
 
-```powershell
-npm.cmd run lint
-npm.cmd test
-npm.cmd run build
-backend/.venv/Scripts/python.exe -m pytest backend/tests -q
+### Checks
+
+Run these commands from the root with the backend virtual environment activated (`backend\.venv\Scripts\Activate.ps1` on PowerShell or `source backend/.venv/bin/activate` on macOS/Linux).
+
+```sh
+npm run lint
+npm test
+npm run build
+python -m pytest backend/tests -q
 ```
 
-With the frontend running and Chrome installed:
+With Chrome installed and the frontend running, exercise the landing page, demo, workspace and mocked provider responses.
 
-Run `node scripts/demo-check.mjs` to verify offline requests, real/demo state isolation, reference feedback, exports, refresh and responsive themes.
-
-```powershell
-node scripts/workspace-check.mjs
-node scripts/remaining-workspace-check.mjs
-node scripts/check-local-origins.mjs
+```sh
 node scripts/browser-check.mjs
 node scripts/check-branched-menu.mjs
+node scripts/demo-check.mjs
+node scripts/workspace-check.mjs
+node scripts/remaining-workspace-check.mjs
 ```
 
-Browser checks cover navigation, graph inspection, flows, code, learning, assessment/interview history, JSON round-trip, themes and responsive layouts. The remaining-workspace suite also covers IndexedDB persistence, cancellation, partial-result updates, error states, large graphs, exact source navigation and mocked AI state/caching. Reports and screenshots are in `artifacts/`.
+Browser reports and screenshots go to `artifacts/`. With both servers running, use `node scripts/check-local-origins.mjs` to verify origin handling. The optional `node scripts/test-live-api.mjs --ai` and `node scripts/check-live-followups.mjs` checks consume provider quota.
 
-Optional live checks consume network/API quota:
+After editing the demo source or [teaching notes](backend/demo_content.py), run `python backend/generate_fixture.py` and commit the regenerated [demo bundle](public/fixtures/field-notes.json) alongside the changes.
 
-```powershell
-backend/.venv/Scripts/python.exe backend/check_connections.py
-node scripts/test-live-api.mjs
-# Explicitly opt into initial Gemini enrichment (uses provider quota):
-node scripts/test-live-api.mjs --ai
-```
+### Troubleshooting
 
-## Implementation and limits
+| Symptom | What to check |
+| --- | --- |
+| Port already in use | Check the [API health endpoint](http://127.0.0.1:8000/api/health) and the frontend before starting another instance. Stop an existing server with Ctrl+C in its terminal. |
+| Origin rejected | Open the frontend on port 5173. If you use another origin, add its full URL to `CORS_ORIGINS` and restart the API. |
+| Analysis service unreachable | Confirm that the API is listening on 127.0.0.1 port 8000. Vite proxies `/api` to that address. |
+| AI enrichment unavailable | Verify the server key, model access and provider quota. The static workspace can still be explored. |
 
-React/Vite, strict TypeScript, Zustand, React Flow, ELK and Shiki power the workspace. FastAPI, HTTPX, Pydantic and Tree-sitter power the API. Zod validates streamed/imported bundles. Version `1.0` bundles include the pinned commit, retained source, evidence, graphs, teaching material and progress.
+For deployment, serve `dist/` with a single-page fallback, proxy `/api` to FastAPI over a trusted connection, and configure HTTPS and allowed origins. Request limits are per process.
 
-Syntax analysis supports JavaScript and TypeScript. Dynamic dispatch, import aliases and cross-file call resolution can remain unresolved. Dependency walkthroughs do not prove runtime order; AI flows are explicitly inferred. Source-linked AI output still needs review. Provider failures retain the static workspace and display a warning.
-
-Code displays 200 lines per page and evidence links open the correct page. Lessons show their actual source dependencies. Local assessments include file identification, reasoning, code comprehension, failure scenarios and static dependency traces. Written grading requires Gemini. Interview reports link the practiced topics to revision lessons.
-
-On 11 December 2026, fresh live Gemini enrichment and explanation checks returned provider high-demand errors (HTTP 503). Earlier checks encountered daily quota exhaustion. No keys or environment settings were changed. Live AI success remains unverified until the configured provider is available; mocked tests do not establish live AI success. See `REMAINING_TASKS.md` for exact verification status. `node scripts/check-live-followups.mjs` performs a bounded live explanation/evaluation/interview check and stops on failure.
-
-Default bounds: 20 MB downloaded archive, 40 MB expanded content, 250 relevant files, 150 KB per file, two concurrent jobs and 12 POST requests/minute per client IP. Graphs show up to 80 entities at a time; use filters/group expansion. Unsafe archives, links and device entries are rejected. Repository code is never installed or executed.
-
-The architecture section loads a substantial graph-layout chunk on demand. No public deployment is configured. Production hosting needs an SPA fallback, `/api` reverse proxy, HTTPS, configured origins and server-side credentials. Anonymous limits are per process; use one worker unless shared limiting is added.

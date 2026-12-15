@@ -1,4 +1,4 @@
-﻿# ProjectTrack landing page
+# ProjectTrack landing page
 
 The entrance pairs a working repository form with an exploded software drawing. Sage carries the headline and controls. A diagonal burgundy plane carries the drawing labels. The paper section compares files with a request path, the burgundy chapter traces three stages, and the cream chapter follows a saved note through source and interview practice. On narrow screens the form precedes the drawing.
 
@@ -12,7 +12,7 @@ Calculated text contrast is 7.21:1 for ink on sage, 5.86:1 for burgundy on sage,
 
 ## Illustration and motion
 
-Figure 01 is a conceptual cutaway. Each plane uses the same projected axes, with a 0.45 rise per horizontal unit. Heavy outlines define surfaces, dashed guides register corners and dotted endpoints attach horizontal labels. Selecting a plane changes its fill and description. Later figures use Field Notes source to show actual calls and distinguish queue publication from worker execution.
+The opening cutaway uses the Field Notes example. Select a layer label to see the corresponding source file and its role. Each plane uses the same projected axes, with a 0.45 rise per horizontal unit. Heavy outlines define surfaces, dashed guides register corners and dotted endpoints attach horizontal labels. Selecting a plane changes its fill and description. Later figures use Field Notes source to show actual calls and distinguish queue publication from worker execution.
 
 A masked headline, diagonal reveal and separating layers share one entrance of about 1.2 seconds. Scroll progress draws the process line. Reduced motion keeps the final positions and highlights visible. The repository form accepts input throughout.
 

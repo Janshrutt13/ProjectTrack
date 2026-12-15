@@ -3,7 +3,7 @@ import { ScrollReveal } from "../../components/motion/Motion";
 const questions = [
   [
     "What is ProjectTrack?",
-    "ProjectTrack maps the structure of public GitHub repositories and creates source-linked lessons, assessments and interview questions.",
+    "ProjectTrack turns a public GitHub project into an interactive map. Select a component to see its dependencies, open the relevant lines of code, or study a lesson about its role.",
   ],
   [
     "Do I need an account?",
@@ -11,7 +11,7 @@ const questions = [
   ],
   [
     "Which repositories are supported?",
-    "Enter a public GitHub URL or owner/repository. The analyzer focuses on JavaScript and TypeScript source.",
+    "Use a public JavaScript or TypeScript repository. Paste its GitHub URL or enter owner/repository. Large projects may have gaps in coverage, which the workspace lists alongside the results.",
   ],
   [
     "Does ProjectTrack execute my code?",
@@ -19,7 +19,11 @@ const questions = [
   ],
   [
     "Is my repository stored permanently?",
-    "The backend processes source temporarily. Optional browser storage keeps a copy on your device. When configured, Gemini receives selected redacted source for AI features.",
+    "The server processes the source in memory. You can save your analysis and progress in this browser or download a copy. If Gemini is enabled, it receives selected source snippets after automatic redaction.",
+  ],
+  [
+    "Can I try it without sharing a project?",
+    "Choose Try a demo to explore Field Notes, a sample note-taking app. The demo loads locally and includes architecture diagrams, lessons and practice questions.",
   ],
   [
     "Can it help with technical interviews?",
@@ -34,11 +38,7 @@ export function FAQ() {
   return (
     <section id="faq" className="section container faq-section">
       <ScrollReveal>
-        <h2>
-          Frequently asked
-          <br />
-          <em>questions.</em>
-        </h2>
+        <h2>Common questions</h2>
       </ScrollReveal>
       <ScrollReveal>
         <Accordion type="single" collapsible>

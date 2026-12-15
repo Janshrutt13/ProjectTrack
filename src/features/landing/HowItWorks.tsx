@@ -38,23 +38,20 @@ const steps = [
   {
     title: "Submit",
     description:
-      "Start with something you built. Paste a public GitHub repository URL — no account, no setup, just your code.",
+      "Paste a GitHub URL. ProjectTrack reads files at a specific commit so you can return to the same source.",
     Art: RepositoryFileStack,
-    label: "YOUR STARTING POINT",
   },
   {
     title: "Discover",
     description:
       "Inspect the imports between components, then open the source lines behind each connection.",
     Art: ArchitectureConnectionDiagram,
-    label: "SEE THE CONNECTIONS",
   },
   {
     title: "Understand",
     description:
-      "Explore the concepts behind your implementation and prepare to explain the decisions that make it work.",
+      "Study a lesson tied to a file, then practice answering an interview question about its design.",
     Art: LearningConceptIllustration,
-    label: "MAKE IT YOUR KNOWLEDGE",
   },
 ];
 export function HowItWorks() {
@@ -81,7 +78,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="section process-section">
       <div className="container">
         <ScrollReveal className="section-heading">
-          <h2>From code to clarity.</h2>
+          <h2>How it works</h2>
         </ScrollReveal>
         <div className="process-layout">
           <div className="process-sticky">

@@ -19,12 +19,11 @@ export function ProblemStatement() {
     <section id="problem" className="section container problem">
       <div>
         <h2>
-          Generating code is easy. <span>Understanding it is hard.</span>
+          What happens <span>when you hit save?</span>
         </h2>
         <p>
-          AI can generate a working feature before you know which files it
-          touches. Follow a saved note through Field Notes to see where the data
-          goes and what can fail.
+          Switch between the files in Field Notes and the steps they perform. A
+          single form submission crosses the API, database and job queue.
         </p>
       </div>
       <div className="trace-sheet">

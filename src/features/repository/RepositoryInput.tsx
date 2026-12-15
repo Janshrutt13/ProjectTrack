@@ -36,7 +36,7 @@ export function RepositoryInput() {
             setValue(e.target.value);
             setError("");
           }}
-          placeholder="github.com/username/repository"
+          placeholder="GitHub URL or owner/repository"
           aria-invalid={!!error}
           aria-describedby={error ? "repository-error" : "repository-note"}
         />
@@ -50,8 +50,7 @@ export function RepositoryInput() {
         </p>
       )}
       <p id="repository-note" className="input-note">
-        <span className="tiny-lock">◇</span> Public repositories. No signup
-        required.
+        Public JavaScript and TypeScript repositories. No account required.
       </p>
     </form>
   );

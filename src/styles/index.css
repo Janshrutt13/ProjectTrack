@@ -316,11 +316,6 @@ svg {
 .tiny-lock {
   margin-right: 5px;
 }
-.preview-note {
-  margin-left: 12px;
-  padding-left: 12px;
-  border-left: 1px solid var(--border);
-}
 .error {
   font-size: 0.8125rem;
   color: #b34435;
@@ -598,12 +593,6 @@ svg {
 }
 .features-heading h2 {
   font-size: clamp(2.75rem, 4.5vw, 4rem);
-}
-.planned-label {
-  display: block;
-  margin-top: 20px;
-  font-size: 0.5625rem;
-  color: var(--accent);
 }
 .bento {
   display: grid;
@@ -1440,10 +1429,6 @@ svg {
   .input-note {
     font-size: 0.625rem;
   }
-  .preview-note {
-    margin-left: 6px;
-    padding-left: 6px;
-  }
   .hero-art {
     width: 100%;
     margin-top: 44px;
@@ -1567,9 +1552,6 @@ svg {
   }
   .features-heading > p {
     font-size: 0.875rem;
-  }
-  .planned-label {
-    font-size: 0.5rem;
   }
   .bento {
     grid-template-columns: 1fr;

@@ -18,6 +18,14 @@ try {
     await page.locator("h1").waitFor();
     await page.evaluate(() => document.fonts.ready);
     if (phase === "after") {
+      const staleCopy =
+        /phase\s*(?:1|one)\b|in this preview|not yet available/i;
+      assert.doesNotMatch(await page.locator(".cover").innerText(), staleCopy);
+      for (const question of await page.locator(".faq-trigger").all()) {
+        await question.click();
+        assert.doesNotMatch(await page.locator("#faq").innerText(), staleCopy);
+        await question.click();
+      }
       const storage = page.getByRole("button", {
         name: "Storage",
         exact: true,
@@ -26,7 +34,7 @@ try {
       await storage.press("Enter");
       assert.match(
         await page.locator(".cutaway p").innerText(),
-        /Keeps the records/,
+        /Prisma client/,
       );
       await page
         .getByRole("button", { name: "Interface", exact: true })

@@ -22,9 +22,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {site.name}
         </span>
-        <span>
-          Built for developers who want to understand what they build.
-        </span>
+        <a href="#top">Back to top &uarr;</a>
       </div>
     </footer>
   );
